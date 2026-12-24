@@ -1,0 +1,119 @@
+{
+  "projectId": "demo-comic-3d",
+  "title": {
+    "en": "3D Comic Video Studio",
+    "hi": "3D कॉमिक वीडियो स्टूडियो",
+    "bn": "থ্রিডি কমিক ভিডিও স্টুডিও"
+  },
+  "fps": 30,
+  "aspect": "16:9",
+  "quality": "hd",
+  "style": {
+    "bgColor": "#9B9184",
+    "bgAccent": "#B5AA9A",
+    "inkColor": "#0B0908",
+    "stickerColor": "#F3ECE1",
+    "skinBase": "#E89A5D",
+    "skinShadow": "#C9703E",
+    "hairColor": "#171210",
+    "hairHighlight": "#3A2922",
+    "shirtColor": "#141312",
+    "shirtHighlight": "#2A2623",
+    "accentColor": "#E89A5D",
+    "halftoneOpacity": 0.14
+  },
+  "voices": {
+    "en": { "voice": "en-IN-PrabhatNeural", "rate": "+2%", "pitch": "+0Hz" },
+    "hi": { "voice": "hi-IN-MadhurNeural", "rate": "+2%", "pitch": "+0Hz" },
+    "bn": { "voice": "bn-IN-BashkarNeural", "rate": "+0%", "pitch": "+0Hz" }
+  },
+  "audio": {
+    "bgmEnabled": true,
+    "bgmVolume": 0.22,
+    "duckVolume": 0.08,
+    "sfxEnabled": true,
+    "sfxVolume": 0.32
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "character-intro",
+      "emotion": "happy",
+      "pose": "wave",
+      "cameraPreset": "three-quarter",
+      "accentBg": "#9B9184",
+      "propType": "3d-spark",
+      "headline": {
+        "en": "WELCOME TO 3D COMIC STUDIO",
+        "hi": "3D कॉमिक स्टूडियो में स्वागत है",
+        "bn": "থ্রিডি কমিক স্টুডিওতে স্বাগতম"
+      },
+      "narration": {
+        "en": "Hey! Welcome to your brand new cel-shaded 3D video studio.",
+        "hi": "नमस्ते! आपके नए थ्रीडी कॉमिक वीडियो स्टूडियो में आपका स्वागत है।",
+        "bn": "নমস্কার! আপনার নতুন থ্রিডি কমিক ভিডিও স্টুডিওতে আপনাকে স্বাগতম।"
+      },
+      "durationPadSec": { "leadIn": 0.3, "tailOut": 0.45 }
+    },
+    {
+      "id": "multilingual",
+      "type": "character-explainer",
+      "emotion": "curious",
+      "pose": "presenting",
+      "cameraPreset": "orbit-reveal",
+      "accentBg": "#8D968E",
+      "propType": "3d-globe",
+      "headline": {
+        "en": "HINDI • BENGALI • ENGLISH",
+        "hi": "हिंदी • बांग्ला • अंग्रेज़ी",
+        "bn": "হিন্দি • বাংলা • ইংরেজি"
+      },
+      "narration": {
+        "en": "Write one script and render crisp Hindi, Bengali, or English voiceovers automatically.",
+        "hi": "एक स्क्रिप्ट लिखिए और हिंदी, बांग्ला या अंग्रेज़ी आवाज़ के साथ वीडियो बनाइए।",
+        "bn": "একটি স্ক্রিপ্ট লিখুন আর হিন্দি, বাংলা বা ইংরেজি ভয়েসসহ ভিডিও তৈরি করুন।"
+      },
+      "durationPadSec": { "leadIn": 0.25, "tailOut": 0.45 }
+    },
+    {
+      "id": "visual-style",
+      "type": "split-prop-showcase",
+      "emotion": "serious",
+      "pose": "pointing",
+      "cameraPreset": "dramatic-low",
+      "accentBg": "#8F8C94",
+      "propType": "3d-code-nodes",
+      "headline": {
+        "en": "TRUE 3D INK & TOON SHADING",
+        "hi": "असली 3D इंक और टून शेडिंग",
+        "bn": "আসল থ্রিডি ইঙ্ক ও টুন শেডিং"
+      },
+      "narration": {
+        "en": "Every frame combines bold black ink outlines, die-cut borders, and smooth lip-sync.",
+        "hi": "हर फ्रेम में बोल्ड काली आउटलाइन, स्टिकर बॉर्डर और सटीक लिप-सिंक है।",
+        "bn": "প্রতিটি ফ্রেমে রয়েছে গাঢ় কালো আউটলাইন, স্টিকার বর্ডার ও নিখুঁত লিপ-সিঙ্ক।"
+      },
+      "durationPadSec": { "leadIn": 0.25, "tailOut": 0.45 }
+    },
+    {
+      "id": "outro",
+      "type": "character-outro",
+      "emotion": "happy",
+      "pose": "wave",
+      "cameraPreset": "pull-back",
+      "accentBg": "#A39180",
+      "propType": "3d-cube",
+      "headline": {
+        "en": "READY TO CREATE IN 1080P",
+        "hi": "1080p वीडियो बनाने के लिए तैयार",
+        "bn": "1080p ভিডিও তৈরির জন্য প্রস্তুত"
+      },
+      "narration": {
+        "en": "Edit your script JSON and export in 16:9 or 9:16 HD!",
+        "hi": "बस अपनी स्क्रिप्ट बदलें और फुल एचडी वीडियो एक्सपोर्ट करें!",
+        "bn": "শুধু আপনার স্ক্রিপ্ট বদলান আর ফুল এইচডি ভিডিও এক্সপোর্ট করুন!"
+      },
+      "durationPadSec": { "leadIn": 0.25, "tailOut": 0.65 }
+    }
+  ]
+}

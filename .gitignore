@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+out/
+dist/
+public/generated/
+.cache/
+*.log
+.DS_Store

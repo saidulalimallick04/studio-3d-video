@@ -1,0 +1,39 @@
+{
+  "name": "studio-3d-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cel-shaded 3D comic/anime animated video pipeline with Hindi, Bengali, and English neural TTS + lip-sync",
+  "scripts": {
+    "dev": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "audio:assets": ".venv/bin/python scripts/generate_audio_assets.py",
+    "voices": "tsx scripts/render-video.ts --list-voices",
+    "render": "tsx scripts/render-video.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/noto-sans-bengali": "^5.2.5",
+    "@fontsource/noto-sans-devanagari": "^5.2.5",
+    "@react-three/drei": "^10.7.0",
+    "@react-three/fiber": "^9.4.0",
+    "@remotion/captions": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/media-utils": "^4.0.0",
+    "@remotion/renderer": "^4.0.0",
+    "@remotion/three": "^4.0.0",
+    "@remotion/transitions": "^4.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.0",
+    "three": "^0.180.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
