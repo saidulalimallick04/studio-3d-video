@@ -20,6 +20,9 @@ DEFAULT_ACTOR_VOICE: dict[str, dict[str, str]] = {
     "bhai": {"voice": "hi-IN-MadhurNeural", "rate": "+6%", "pitch": "-8Hz"},
     "aap": {"voice": "hi-IN-MadhurNeural", "rate": "+2%", "pitch": "+6Hz"},
     "customer-phone": {"voice": "hi-IN-SwaraNeural", "rate": "+28%", "pitch": "+12Hz"},
+    "arjun": {"voice": "hi-IN-MadhurNeural", "rate": "+6%", "pitch": "+2Hz"},
+    "kabir": {"voice": "hi-IN-MadhurNeural", "rate": "+2%", "pitch": "-7Hz"},
+    "office-caller": {"voice": "hi-IN-SwaraNeural", "rate": "+32%", "pitch": "+10Hz"},
 }
 
 TICKS_PER_MS = 10_000.0

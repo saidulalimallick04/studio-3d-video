@@ -10,15 +10,20 @@ import "@fontsource/noto-sans-bengali/800.css";
 
 import { VideoComposition } from "./VideoComposition";
 import { CinemaComposition } from "./CinemaComposition";
+import { PathvexComposition } from "./PathvexComposition";
 import type { VideoCompositionProps } from "./schema/videoManifest";
 import { VideoManifestSchema } from "./schema/videoManifest";
 import type { CinemaCompositionProps } from "./schema/cinemaManifest";
 import { CinemaManifestSchema } from "./schema/cinemaManifest";
+import type { PathvexCompositionProps } from "./schema/pathvexManifest";
+import { PathvexManifestSchema } from "./schema/pathvexManifest";
 import defaultManifestRaw from "../projects/demo-comic-3d.json";
 import defaultCinemaRaw from "../projects/bakery-promo-reel.json";
+import defaultPathvexRaw from "../projects/pathvex-promo-reel.json";
 
 const defaultManifest = VideoManifestSchema.parse(defaultManifestRaw);
 const defaultCinema = CinemaManifestSchema.parse(defaultCinemaRaw);
+const defaultPathvex = PathvexManifestSchema.parse(defaultPathvexRaw);
 
 const defaultProps: VideoCompositionProps = {
   manifest: defaultManifest,
@@ -71,6 +76,27 @@ const defaultCinemaProps: CinemaCompositionProps = {
   },
 };
 
+const defaultPathvexProps: PathvexCompositionProps = {
+  manifest: defaultPathvex,
+  timeline: {
+    projectId: defaultPathvex.projectId,
+    fps: defaultPathvex.fps,
+    totalFrames: 90,
+    totalDurationMs: 3000,
+    beats: defaultPathvex.beats.map((b, idx) => ({
+      id: b.id,
+      startFrame: idx * 30,
+      durationFrames: 30,
+      startMs: idx * 1000,
+      durationMs: 1000,
+      leadInMs: 50,
+      audioDurationMs: 0,
+      words: [],
+      lipSync: [],
+    })),
+  },
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -106,6 +132,28 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={defaultCinemaProps}
         calculateMetadata={({ props }) => {
           const p = props as CinemaCompositionProps;
+          const isVertical = p.manifest.aspect === "9:16";
+          const isDraft = p.manifest.quality === "draft";
+          const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
+          const height = isVertical ? (isDraft ? 1280 : 1920) : isDraft ? 720 : 1080;
+          return {
+            durationInFrames: Math.max(30, p.timeline.totalFrames),
+            fps: p.manifest.fps,
+            width,
+            height,
+          };
+        }}
+      />
+      <Composition
+        id="PathvexReel"
+        component={PathvexComposition}
+        durationInFrames={defaultPathvexProps.timeline.totalFrames}
+        fps={defaultPathvex.fps}
+        width={1080}
+        height={1920}
+        defaultProps={defaultPathvexProps}
+        calculateMetadata={({ props }) => {
+          const p = props as PathvexCompositionProps;
           const isVertical = p.manifest.aspect === "9:16";
           const isDraft = p.manifest.quality === "draft";
           const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
