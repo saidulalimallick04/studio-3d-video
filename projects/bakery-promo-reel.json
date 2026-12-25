@@ -1,0 +1,287 @@
+{
+  "projectId": "bakery-promo-reel",
+  "title": "Website Promo Reel: Home Baker Cafe",
+  "fps": 30,
+  "aspect": "9:16",
+  "quality": "hd",
+  "brandName": "Your Studio",
+  "brandHandle": "@yourstudio",
+  "upbeatFromBeatId": "aap-walks-in",
+  "chaosBeatIds": ["chaos-buzz", "behen-sigh", "chaos-eagle"],
+  "beats": [
+    {
+      "id": "open-rpg",
+      "camera": "top-rpg",
+      "lightMood": 0.0,
+      "coffeeSteam": 1.0,
+      "notifCount": 0,
+      "laptopOpen": 0.0,
+      "aapProgress": 0.0,
+      "minDurationSec": 1.0,
+      "leadInSec": 0.0,
+      "tailOutSec": 0.0,
+      "sfx": ["whoosh-pan"],
+      "actors": {
+        "behen": { "mood": "worried", "pose": "seated-phone" },
+        "bhai": { "mood": "casual", "pose": "seated-sip" },
+        "aap": { "mood": "neutral", "pose": "seated-idle" }
+      }
+    },
+    {
+      "id": "behen-problem",
+      "camera": "over-shoulder-bhai",
+      "smoothCamera": true,
+      "lightMood": 0.0,
+      "coffeeSteam": 1.0,
+      "notifCount": 1,
+      "laptopOpen": 0.0,
+      "aapProgress": 0.0,
+      "speaker": "behen",
+      "ttsText": "भैया, मेरी बेकिंग की दुकान के ऑर्डर तो आ रहे हैं, पर एक कस्टमर ने पूछा, वेबसाइट का लिंक भेजो। मैं क्या बोलूँ?",
+      "captionText": "Bhaiya, baking ke orders toh aa rahe hain… par ek customer ne website link maanga. Kya bolun?",
+      "rate": "+18%",
+      "leadInSec": 0.04,
+      "tailOutSec": 0.06,
+      "minDurationSec": 2.0,
+      "sfx": ["notif-pop"],
+      "actors": {
+        "behen": { "mood": "worried", "pose": "seated-phone" },
+        "bhai": { "mood": "casual", "pose": "seated-sip" },
+        "aap": { "mood": "neutral", "pose": "seated-idle" }
+      }
+    },
+    {
+      "id": "broll-phone-pov",
+      "camera": "first-person-pov",
+      "lightMood": 0.0,
+      "coffeeSteam": 0.9,
+      "phoneBuzz": 0.4,
+      "notifCount": 1,
+      "laptopOpen": 0.0,
+      "aapProgress": 0.0,
+      "minDurationSec": 0.85,
+      "sfx": ["phone-buzz"],
+      "actors": {
+        "behen": { "mood": "worried", "pose": "seated-phone" },
+        "bhai": { "mood": "casual", "pose": "seated-sip" },
+        "aap": { "mood": "neutral", "pose": "seated-idle" }
+      }
+    },
+    {
+      "id": "bhai-casual",
+      "camera": "closeup-bhai",
+      "lightMood": 0.0,
+      "coffeeSteam": 0.75,
+      "notifCount": 1,
+      "laptopOpen": 0.0,
+      "aapProgress": 0.0,
+      "speaker": "bhai",
+      "ttsText": "अरे, वॉट्सऐप पे सब बता दे ना।",
+      "captionText": "Arre, WhatsApp pe sab bata de na.",
+      "rate": "+12%",
+      "pitch": "-8Hz",
+      "leadInSec": 0.03,
+      "tailOutSec": 0.05,
+      "minDurationSec": 1.2,
+      "sfx": [],
+      "actors": {
+        "behen": { "mood": "worried", "pose": "seated-phone" },
+        "bhai": { "mood": "casual", "pose": "seated-sip" },
+        "aap": { "mood": "neutral", "pose": "seated-idle" }
+      }
+    },
+    {
+      "id": "chaos-buzz",
+      "camera": "broll-phone-macro",
+      "lightMood": 0.0,
+      "coffeeSteam": 0.15,
+      "phoneBuzz": 1.0,
+      "notifCount": 5,
+      "laptopOpen": 0.0,
+      "aapProgress": 0.0,
+      "speaker": "customer-phone",
+      "ttsText": "दीदी, मेन्यू भेजो, प्राइस भेजो, फोटो भेजो, एड्रेस भी!",
+      "captionText": "Didi, menu bhejo, price bhejo, photo bhejo, address bhi…",
+      "rate": "+34%",
+      "pitch": "+12Hz",
+      "leadInSec": 0.02,
+      "tailOutSec": 0.04,
+      "minDurationSec": 1.8,
+      "sfx": ["phone-buzz-fast", "notif-pop"],
+      "actors": {
+        "behen": { "mood": "tired", "pose": "head-grab" },
+        "bhai": { "mood": "surprised", "pose": "seated-idle" },
+        "aap": { "mood": "surprised", "pose": "seated-idle" }
+      }
+    },
+    {
+      "id": "behen-sigh",
+      "camera": "closeup-behen",
+      "lightMood": 0.0,
+      "coffeeSteam": 0.0,
+      "phoneBuzz": 0.6,
+      "notifCount": 5,
+      "laptopOpen": 0.0,
+      "aapProgress": 0.0,
+      "speaker": "behen",
+      "ttsText": "उफ़!",
+      "captionText": "Ufff!",
+      "rate": "+0%",
+      "pitch": "-4Hz",
+      "leadInSec": 0.02,
+      "tailOutSec": 0.05,
+      "minDurationSec": 0.75,
+      "sfx": ["sigh"],
+      "actors": {
+        "behen": { "mood": "tired", "pose": "head-grab" },
+        "bhai": { "mood": "surprised", "pose": "seated-idle" },
+        "aap": { "mood": "neutral", "pose": "seated-idle" }
+      }
+    },
+    {
+      "id": "broll-cold-coffee",
+      "camera": "broll-coffee-cold",
+      "lightMood": 0.0,
+      "coffeeSteam": 0.0,
+      "phoneBuzz": 0.3,
+      "notifCount": 4,
+      "laptopOpen": 0.0,
+      "aapProgress": 0.0,
+      "minDurationSec": 0.85,
+      "sfx": [],
+      "actors": {
+        "behen": { "mood": "tired", "pose": "head-grab" },
+        "bhai": { "mood": "worried", "pose": "seated-idle" },
+        "aap": { "mood": "neutral", "pose": "seated-idle" }
+      }
+    },
+    {
+      "id": "chaos-eagle",
+      "camera": "top-eagle",
+      "lightMood": 0.0,
+      "coffeeSteam": 0.0,
+      "phoneBuzz": 0.8,
+      "notifCount": 5,
+      "laptopOpen": 0.0,
+      "aapProgress": 0.12,
+      "minDurationSec": 0.85,
+      "sfx": ["whoosh-pan"],
+      "actors": {
+        "behen": { "mood": "tired", "pose": "head-grab" },
+        "bhai": { "mood": "worried", "pose": "seated-idle" },
+        "aap": { "mood": "confident", "pose": "walk-in" }
+      }
+    },
+    {
+      "id": "aap-walks-in",
+      "camera": "over-shoulder-aap",
+      "smoothCamera": true,
+      "lightMood": 0.92,
+      "coffeeSteam": 0.0,
+      "phoneBuzz": 0.0,
+      "notifCount": 0,
+      "laptopOpen": 0.9,
+      "aapProgress": 1.0,
+      "speaker": "aap",
+      "ttsText": "एक्सक्यूज़ मी, मैंने सुना। एक वेबसाइट बना देते हैं। मेन्यू, प्राइस, ऑर्डर, सब एक जगह।",
+      "captionText": "Excuse me, maine suna. Ek website bana dete hain. Menu, price, order — sab ek jagah.",
+      "rate": "+14%",
+      "pitch": "+6Hz",
+      "leadInSec": 0.06,
+      "tailOutSec": 0.05,
+      "minDurationSec": 2.4,
+      "sfx": ["whoosh-pan"],
+      "actors": {
+        "behen": { "mood": "surprised", "pose": "seated-idle" },
+        "bhai": { "mood": "happy", "pose": "seated-idle" },
+        "aap": { "mood": "confident", "pose": "walk-in" }
+      }
+    },
+    {
+      "id": "broll-website",
+      "camera": "broll-laptop-site",
+      "lightMood": 1.0,
+      "coffeeSteam": 0.0,
+      "phoneBuzz": 0.0,
+      "notifCount": 0,
+      "laptopOpen": 1.0,
+      "aapProgress": 1.0,
+      "minDurationSec": 1.35,
+      "sfx": ["site-ding"],
+      "actors": {
+        "behen": { "mood": "happy", "pose": "seated-idle" },
+        "bhai": { "mood": "happy", "pose": "seated-idle" },
+        "aap": { "mood": "confident", "pose": "present-laptop" }
+      }
+    },
+    {
+      "id": "behen-happy",
+      "camera": "medium-trio",
+      "lightMood": 1.0,
+      "coffeeSteam": 0.0,
+      "phoneBuzz": 0.0,
+      "notifCount": 0,
+      "laptopOpen": 1.0,
+      "aapProgress": 1.0,
+      "speaker": "behen",
+      "ttsText": "सच में?",
+      "captionText": "Sach mein?",
+      "rate": "+4%",
+      "pitch": "+6Hz",
+      "leadInSec": 0.04,
+      "tailOutSec": 0.08,
+      "minDurationSec": 0.9,
+      "sfx": [],
+      "actors": {
+        "behen": { "mood": "happy", "pose": "seated-idle" },
+        "bhai": { "mood": "happy", "pose": "seated-idle" },
+        "aap": { "mood": "confident", "pose": "present-laptop" }
+      }
+    },
+    {
+      "id": "punchline-aap",
+      "camera": "hero-to-camera",
+      "smoothCamera": true,
+      "lightMood": 1.0,
+      "coffeeSteam": 0.0,
+      "phoneBuzz": 0.0,
+      "notifCount": 0,
+      "laptopOpen": 0.55,
+      "aapProgress": 1.0,
+      "speaker": "aap",
+      "ttsText": "आपका काम बार बार समझाना नहीं। वेबसाइट को समझाने दो।",
+      "captionText": "Aapka kaam baar baar samjhana nahi. Website ko samjhane do.",
+      "rate": "-2%",
+      "pitch": "+4Hz",
+      "leadInSec": 0.06,
+      "tailOutSec": 0.14,
+      "minDurationSec": 2.4,
+      "sfx": [],
+      "actors": {
+        "behen": { "mood": "happy", "pose": "seated-idle" },
+        "bhai": { "mood": "happy", "pose": "seated-idle" },
+        "aap": { "mood": "confident", "pose": "face-camera" }
+      }
+    },
+    {
+      "id": "endcard",
+      "camera": "establishing-wide",
+      "smoothCamera": true,
+      "lightMood": 1.0,
+      "coffeeSteam": 0.0,
+      "phoneBuzz": 0.0,
+      "notifCount": 0,
+      "laptopOpen": 1.0,
+      "aapProgress": 1.0,
+      "minDurationSec": 2.4,
+      "onScreenText": "Website ko samjhane do.",
+      "ctaButtonText": "DM us to build your website",
+      "sfx": ["final-beat"],
+      "actors": {
+        "behen": { "mood": "happy", "pose": "seated-idle" },
+        "bhai": { "mood": "happy", "pose": "seated-idle" },
+        "aap": { "mood": "happy", "pose": "face-camera" }
+      }
+    }
+  ]
+}
