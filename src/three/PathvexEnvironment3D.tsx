@@ -120,16 +120,16 @@ function makeNotebookTexture(): THREE.CanvasTexture {
   ctx.moveTo(64, 0);
   ctx.lineTo(64, 384);
   ctx.stroke();
-  // Messy handwritten scribbled lines + urgent red circles
+  // Messy handwritten scribbled lines + urgent red circles (product-based retail business!)
   ctx.fillStyle = "#2A2B36";
   ctx.font = "bold 20px sans-serif";
   const rows = [
-    "Staff att. - missing!",
-    "Client Neha: Rs 45k??",
-    "Vendor bill #204 pending",
-    "Progress report Q3 !!",
-    "HR leave sheet??",
-    "Feedback call @ 4pm",
+    "Saree stock - count?",
+    "Food box order: Rs 45k?",
+    "Kids toy dispatch #204",
+    "School kit pending!!",
+    "Staff att. sheet??",
+    "Customer feedback call",
   ];
   rows.forEach((txt, i) => {
     ctx.fillText(txt, 78, 70 + i * 34 + (i % 2) * 3);
@@ -165,7 +165,6 @@ function makeExcelChaosTexture(): THREE.CanvasTexture {
   ctx.fillStyle = "#E8EEF2";
   ctx.fillRect(0, 0, 640, 400);
 
-  // Back window 1: Salary_FINAL_v4.xlsx
   const drawSheet = (x: number, y: number, w: number, h: number, title: string, accent: string, errs: string[]) => {
     ctx.fillStyle = "#FFFFFF";
     drawRoundedBox(ctx, x, y, w, h, 8);
@@ -181,7 +180,6 @@ function makeExcelChaosTexture(): THREE.CanvasTexture {
     ctx.font = "bold 18px sans-serif";
     ctx.fillText(title, x + 14, y + 26);
 
-    // Grid
     ctx.strokeStyle = "#CDD6DD";
     ctx.lineWidth = 1.5;
     for (let gx = x + 90; gx < x + w; gx += 95) {
@@ -208,10 +206,9 @@ function makeExcelChaosTexture(): THREE.CanvasTexture {
   };
 
   drawSheet(16, 18, 390, 260, "Staff_Data_OLD_v2.xlsx", "#217346", ["#REF!", "MISSING", "#N/A", "DUP!"]);
-  drawSheet(210, 88, 412, 286, "Finance_FINAL_v7.xlsx", "#1E6F43", ["#VALUE!", "MISMATCH", "#ERR!", "OVERDUE", "#REF!", "CHECK!"]);
-  drawSheet(72, 165, 360, 195, "Client_Projects_COPY.xlsx", "#2D6A4F", ["#REF!", "LATE!", "#N/A", "CALL!"]);
+  drawSheet(210, 88, 412, 286, "Sales_FINAL_v7.xlsx", "#1E6F43", ["#VALUE!", "MISMATCH", "#ERR!", "OVERDUE", "#REF!", "CHECK!"]);
+  drawSheet(72, 165, 360, 195, "Products_Stock_COPY.xlsx", "#2D6A4F", ["#REF!", "OUT!", "#N/A", "DISPATCH?"]);
 
-  // Big blinking warning badge
   ctx.fillStyle = "#D6453A";
   drawRoundedBox(ctx, 196, 12, 250, 38, 12);
   ctx.fill();
@@ -221,7 +218,7 @@ function makeExcelChaosTexture(): THREE.CanvasTexture {
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "900 18px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("⚠ 14 Sheet Errors", 321, 37);
+  ctx.fillText("⚠ 14 Stock Errors", 321, 37);
   ctx.textAlign = "left";
 
   const tex = new THREE.CanvasTexture(c);
@@ -237,83 +234,162 @@ function makePathvexPortalTexture(): THREE.CanvasTexture {
   ctx.fillStyle = "#F5EDE1";
   ctx.fillRect(0, 0, 640, 400);
 
-  // Header bar (deep Pathvex teal)
+  // Header bar — client dashboard named "Moving Maze" (Pathvex is the developer!)
   ctx.fillStyle = "#1D6E6B";
-  ctx.fillRect(0, 0, 640, 68);
+  ctx.fillRect(0, 0, 640, 66);
   ctx.fillStyle = "#E89A5D";
-  ctx.beginPath();
-  ctx.arc(38, 34, 16, 0, Math.PI * 2);
+  drawRoundedBox(ctx, 18, 15, 36, 36, 10);
   ctx.fill();
   ctx.fillStyle = "#0B0908";
-  ctx.font = "900 20px sans-serif";
+  ctx.font = "900 19px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("P", 38, 41);
+  ctx.fillText("M", 36, 40);
   ctx.textAlign = "left";
 
   ctx.fillStyle = "#F5EDE1";
-  ctx.font = "900 28px sans-serif";
-  ctx.fillText("Pathvex", 66, 42);
-  ctx.font = "700 16px sans-serif";
+  ctx.font = "900 26px sans-serif";
+  ctx.fillText("Moving Maze", 64, 42);
+  ctx.font = "700 14px sans-serif";
   ctx.fillStyle = "#CFE8E6";
-  ctx.fillText("pathvex.in", 190, 41);
+  ctx.fillText("Store Portal", 242, 40);
 
   // All synced green pill
   ctx.fillStyle = "#2E9E5B";
-  drawRoundedBox(ctx, 418, 17, 204, 34, 17);
+  drawRoundedBox(ctx, 418, 16, 204, 34, 17);
   ctx.fill();
   ctx.strokeStyle = "#0B0908";
   ctx.lineWidth = 3;
   ctx.stroke();
   ctx.fillStyle = "#FFFFFF";
-  ctx.font = "800 16px sans-serif";
+  ctx.font = "800 15.5px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("✓ All Synced · 1 Portal", 520, 40);
+  ctx.fillText("✓ All Synced · 1 Portal", 520, 38);
   ctx.textAlign = "left";
 
-  // 4 clean unified module cards (2x2 grid)
-  const cards = [
-    { x: 24, y: 92, title: "Staff & Employees", stat: "42 Active", sub: "98% Attendance", pct: 0.92, col: "#1D6E6B" },
-    { x: 332, y: 92, title: "Clients & Projects", stat: "18 Live", sub: "All On Track", pct: 0.85, col: "#E89A5D" },
-    { x: 24, y: 236, title: "Finance & Ledger", stat: "Rs. 4.8L", sub: "Zero Mismatches", pct: 0.96, col: "#2E9E5B" },
-    { x: 332, y: 236, title: "Feedback & Reviews", stat: "4.9 ★", sub: "12 New Today", pct: 0.89, col: "#3F5C9A" },
-  ];
+  // Helper: draw miniature illustrated physical product thumbnails inside the dashboard!
+  const drawMiniProduct = (px: number, py: number, kind: "saree" | "food" | "toy" | "bag") => {
+    ctx.fillStyle = "#F5EDE1";
+    drawRoundedBox(ctx, px, py, 52, 42, 8);
+    ctx.fill();
+    ctx.strokeStyle = "#0B0908";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
 
-  for (const cd of cards) {
+    if (kind === "saree") {
+      // Folded silk saree stack with golden border
+      ctx.fillStyle = "#C94A6A";
+      drawRoundedBox(ctx, px + 9, py + 11, 34, 20, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#F3C64E";
+      ctx.fillRect(px + 9, py + 23, 34, 5);
+    } else if (kind === "food") {
+      // Warm food box / cupcake dome
+      ctx.fillStyle = "#E89A5D";
+      drawRoundedBox(ctx, px + 11, py + 18, 30, 16, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#D6453A";
+      ctx.beginPath();
+      ctx.arc(px + 26, py + 17, 11, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (kind === "toy") {
+      // Kids product: colorful stacked toy blocks
+      ctx.fillStyle = "#3F5C9A";
+      ctx.fillRect(px + 10, py + 20, 16, 15);
+      ctx.strokeRect(px + 10, py + 20, 16, 15);
+      ctx.fillStyle = "#E89A5D";
+      ctx.fillRect(px + 26, py + 20, 16, 15);
+      ctx.strokeRect(px + 26, py + 20, 16, 15);
+      ctx.fillStyle = "#2E9E5B";
+      ctx.fillRect(px + 18, py + 7, 16, 13);
+      ctx.strokeRect(px + 18, py + 7, 16, 13);
+    } else {
+      // School backpack
+      ctx.fillStyle = "#1D6E6B";
+      drawRoundedBox(ctx, px + 13, py + 11, 26, 25, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#E89A5D";
+      drawRoundedBox(ctx, px + 17, py + 22, 18, 10, 3);
+      ctx.fill();
+      ctx.stroke();
+    }
+  };
+
+  // Top-left card: PRODUCTS & STOCK (with physical product thumbnails: Saree, Food, Toys, School Bag!)
+  ctx.fillStyle = "#FFFFFF";
+  drawRoundedBox(ctx, 22, 82, 294, 156, 16);
+  ctx.fill();
+  ctx.strokeStyle = "#0B0908";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.fillStyle = "#E89A5D";
+  ctx.beginPath();
+  ctx.arc(46, 108, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#0B0908";
+  ctx.font = "800 18px sans-serif";
+  ctx.fillText("Products & Orders", 64, 114);
+  ctx.fillStyle = "#E89A5D";
+  ctx.font = "900 26px sans-serif";
+  ctx.fillText("124 Live", 38, 152);
+  ctx.fillStyle = "#5D5146";
+  ctx.font = "700 13.5px sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText("18 Orders Today", 298, 150);
+  ctx.textAlign = "left";
+  drawMiniProduct(38, 168, "saree");
+  drawMiniProduct(100, 168, "food");
+  drawMiniProduct(162, 168, "toy");
+  drawMiniProduct(224, 168, "bag");
+
+  // Top-right card: Staff & Employees
+  const drawStatCard = (
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    title: string,
+    stat: string,
+    sub: string,
+    pct: number,
+    col: string
+  ) => {
     ctx.fillStyle = "#FFFFFF";
-    drawRoundedBox(ctx, cd.x, cd.y, 284, 126, 16);
+    drawRoundedBox(ctx, x, y, w, h, 16);
     ctx.fill();
     ctx.strokeStyle = "#0B0908";
     ctx.lineWidth = 4;
     ctx.stroke();
-
-    // Accent dot
-    ctx.fillStyle = cd.col;
+    ctx.fillStyle = col;
     ctx.beginPath();
-    ctx.arc(cd.x + 26, cd.y + 28, 11, 0, Math.PI * 2);
+    ctx.arc(x + 24, y + 26, 10, 0, Math.PI * 2);
     ctx.fill();
-
     ctx.fillStyle = "#0B0908";
-    ctx.font = "800 19px sans-serif";
-    ctx.fillText(cd.title, cd.x + 48, cd.y + 34);
-
-    ctx.fillStyle = cd.col;
+    ctx.font = "800 18px sans-serif";
+    ctx.fillText(title, x + 42, y + 32);
+    ctx.fillStyle = col;
     ctx.font = "900 28px sans-serif";
-    ctx.fillText(cd.stat, cd.x + 18, cd.y + 76);
-
+    ctx.fillText(stat, x + 18, y + 78);
     ctx.fillStyle = "#5D5146";
     ctx.font = "700 13.5px sans-serif";
     ctx.textAlign = "right";
-    ctx.fillText(cd.sub, cd.x + 266, cd.y + 74);
+    ctx.fillText(sub, x + w - 18, y + 76);
     ctx.textAlign = "left";
-
-    // Progress bar
     ctx.fillStyle = "#E7DEC8";
-    drawRoundedBox(ctx, cd.x + 20, cd.y + 96, 244, 14, 7);
+    drawRoundedBox(ctx, x + 18, y + h - 30, w - 36, 14, 7);
     ctx.fill();
-    ctx.fillStyle = cd.col;
-    drawRoundedBox(ctx, cd.x + 20, cd.y + 96, Math.round(244 * cd.pct), 14, 7);
+    ctx.fillStyle = col;
+    drawRoundedBox(ctx, x + 18, y + h - 30, Math.round((w - 36) * pct), 14, 7);
     ctx.fill();
-  }
+  };
+
+  drawStatCard(330, 82, 288, 156, "Staff & Employees", "42 Active", "98% Attendance", 0.92, "#1D6E6B");
+  drawStatCard(22, 250, 294, 130, "Sales & Ledger", "Rs. 4.8L", "Zero Mismatches", 0.96, "#2E9E5B");
+  drawStatCard(330, 250, 288, 130, "Customer Feedback", "4.9 ★", "12 New Today", 0.89, "#3F5C9A");
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -346,14 +422,14 @@ function makeOfficePhoneTexture(): THREE.CanvasTexture {
   ctx.fill();
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "800 22px sans-serif";
-  ctx.fillText("Work Group", 68, 72);
+  ctx.fillText("Store Group", 68, 72);
 
   const msgs = [
-    { txt: "Q3 report bhejo!!", me: false },
-    { txt: "Excel error aa raha", me: false },
-    { txt: "Bhej raha hoon...", me: true },
+    { txt: "Saree order ready?", me: false },
+    { txt: "Stock sheet galat", me: false },
+    { txt: "Check kar raha...", me: true },
     { txt: "Payment mismatch!", me: false },
-    { txt: "Staff sheet kahan?", me: false },
+    { txt: "Food box dispatch?", me: false },
     { txt: "Client calling...", me: false },
   ];
   let y = 122;
@@ -481,11 +557,11 @@ function makeLatteArtTexture(): THREE.CanvasTexture {
 }
 
 const NOTIFS = [
-  { sender: "Boss", body: "Q3 progress report bhejo!", color: "#D6453A", time: "now" },
-  { sender: "Neha", body: "Project status update?", color: "#E89A5D", time: "now" },
+  { sender: "Boss", body: "Stock sheet kab milegi?", color: "#D6453A", time: "now" },
+  { sender: "Neha", body: "Saree order update pls?", color: "#E89A5D", time: "now" },
   { sender: "Accounts", body: "Payment receipt mismatch", color: "#3F5C9A", time: "1m" },
   { sender: "HR Desk", body: "Staff attendance sheet?", color: "#1D6E6B", time: "1m" },
-  { sender: "Lead", body: "Incoming call...", color: "#9C366B", time: "2m" },
+  { sender: "Dispatch", body: "Food box order calling...", color: "#9C366B", time: "2m" },
 ];
 
 export const PathvexEnvironment3D: React.FC<PathvexEnvProps> = ({
@@ -715,36 +791,51 @@ export const PathvexEnvironment3D: React.FC<PathvexEnvProps> = ({
 
   return (
     <group>
-      {/* Floor + Back Wall */}
+      {/* Floor + Dual Walls (front wall ahead of desk for back-corner shots + back wall behind chair for reverse shots) */}
       <mesh geometry={res.floorGeo} material={res.floorMat} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
-      <mesh geometry={res.backWallGeo} material={wallMat} position={[0, 4.5, -3.4]} />
-      <mesh position={[0, 0.72, -3.35]} material={res.dadoMat}>
-        <boxGeometry args={[22, 1.45, 0.08]} />
-      </mesh>
-
-      {/* Studio acoustic slats OR office window + plant */}
       {isStudio ? (
-        <group position={[-1.95, 2.2, -3.28]}>
-          {[-0.45, -0.15, 0.15, 0.45, 0.75].map((sx, i) => (
-            <InkedMesh key={i} geometry={res.slatGeo} mat={res.slatMat} inkMat={res.inkMat} position={[sx, 0, 0]} />
-          ))}
-        </group>
-      ) : (
-        <group position={[-1.85, 2.65, -3.28]}>
-          <InkedMesh geometry={res.winFrameGeo} mat={res.winFrameMat} inkMat={res.inkMat} />
-          <mesh geometry={res.winGlassGeo} material={res.winGlassMat} position={[0, 0, 0.05]} />
-          <mesh position={[0, 0, 0.06]} material={res.winFrameMat}>
-            <boxGeometry args={[1.68, 0.08, 0.03]} />
+        <>
+          <mesh geometry={res.backWallGeo} material={wallMat} position={[0, 4.5, -3.4]} />
+          <mesh position={[0, 0.72, -3.35]} material={res.dadoMat}>
+            <boxGeometry args={[22, 1.45, 0.08]} />
           </mesh>
-        </group>
+          <group position={[-1.95, 2.2, -3.28]}>
+            {[-0.45, -0.15, 0.15, 0.45, 0.75].map((sx, i) => (
+              <InkedMesh key={i} geometry={res.slatGeo} mat={res.slatMat} inkMat={res.inkMat} position={[sx, 0, 0]} />
+            ))}
+          </group>
+          <group position={[1.95, 0.18, -2.5]}>
+            <InkedMesh geometry={res.plantPotGeo} mat={res.potMat} inkMat={res.inkMat} position={[0, 0.9, 0]} />
+            <InkedMesh geometry={res.plantLeafGeo} mat={res.leafMat} inkMat={res.inkMat} position={[-0.14, 1.38, 0]} scale={[1.0, 1.2, 0.9]} />
+            <InkedMesh geometry={res.plantLeafGeo} mat={res.leafMat} inkMat={res.inkMat} position={[0.16, 1.5, -0.05]} scale={[0.92, 1.25, 0.9]} />
+          </group>
+        </>
+      ) : (
+        <>
+          {/* Back wall behind Arjun's chair (seen on front reverse shots) */}
+          <mesh geometry={res.backWallGeo} material={wallMat} position={[0, 4.5, -5.2]} />
+          <mesh position={[0, 0.72, -5.15]} material={res.dadoMat}>
+            <boxGeometry args={[22, 1.45, 0.08]} />
+          </mesh>
+          {/* Far office wall AHEAD of Arjun's desk (seen on back-corner, OTS, and POV shots!) */}
+          <mesh geometry={res.backWallGeo} material={wallMat} position={[0, 4.5, 3.6]} rotation={[0, Math.PI, 0]} />
+          <mesh position={[0, 0.72, 3.55]} material={res.dadoMat}>
+            <boxGeometry args={[22, 1.45, 0.08]} />
+          </mesh>
+          <group position={[1.75, 2.65, 3.48]} rotation={[0, Math.PI, 0]}>
+            <InkedMesh geometry={res.winFrameGeo} mat={res.winFrameMat} inkMat={res.inkMat} />
+            <mesh geometry={res.winGlassGeo} material={res.winGlassMat} position={[0, 0, 0.05]} />
+            <mesh position={[0, 0, 0.06]} material={res.winFrameMat}>
+              <boxGeometry args={[1.68, 0.08, 0.03]} />
+            </mesh>
+          </group>
+          <group position={[-1.95, 0.18, 2.35]}>
+            <InkedMesh geometry={res.plantPotGeo} mat={res.potMat} inkMat={res.inkMat} position={[0, 0.9, 0]} />
+            <InkedMesh geometry={res.plantLeafGeo} mat={res.leafMat} inkMat={res.inkMat} position={[-0.14, 1.38, 0]} scale={[1.0, 1.2, 0.9]} />
+            <InkedMesh geometry={res.plantLeafGeo} mat={res.leafMat} inkMat={res.inkMat} position={[0.16, 1.5, -0.05]} scale={[0.92, 1.25, 0.9]} />
+          </group>
+        </>
       )}
-
-      {/* Potted Plant */}
-      <group position={[1.95, 0.18, -2.5]}>
-        <InkedMesh geometry={res.plantPotGeo} mat={res.potMat} inkMat={res.inkMat} position={[0, 0.9, 0]} />
-        <InkedMesh geometry={res.plantLeafGeo} mat={res.leafMat} inkMat={res.inkMat} position={[-0.14, 1.38, 0]} scale={[1.0, 1.2, 0.9]} />
-        <InkedMesh geometry={res.plantLeafGeo} mat={res.leafMat} inkMat={res.inkMat} position={[0.16, 1.5, -0.05]} scale={[0.92, 1.25, 0.9]} />
-      </group>
 
       {/* Desk / Counter */}
       <group position={[0, 1.12, 0]}>
@@ -760,26 +851,36 @@ export const PathvexEnvironment3D: React.FC<PathvexEnvProps> = ({
         <InkedMesh geometry={res.chairBackGeo} mat={res.chairMat} inkMat={res.inkMat} position={[0, 0.92, -0.28]} />
       </group>
 
-      {/* === ACT 1 & ACT 3: OFFICE LAPTOP (Messy Excel -> Clean Pathvex Portal) === */}
+      {/* === ACT 1 & ACT 3: OFFICE LAPTOP FACING ARJUN (-Z)! === */}
       {!isStudio && (
-        <group position={[0, 1.155, 0.08]}>
+        <group position={[0, 1.155, 0.08]} rotation={[0, Math.PI, 0]}>
           <InkedMesh geometry={res.laptopBaseGeo} mat={res.laptopMat} inkMat={res.inkMat} />
           <mesh geometry={res.keyboardGeo} material={res.kbMat} position={[0, 0.025, 0.01]} />
           <group position={[0, 0.01, -0.28]} rotation={[-0.22, 0, 0]}>
             <InkedMesh geometry={res.laptopLidGeo} mat={res.darkMetalMat} inkMat={res.inkMat} position={[0, 0.29, 0]} />
+            {/* Screen faces local +Z -> world -Z (right at Arjun!) */}
             <mesh
               geometry={res.screenPlaneGeo}
               material={isClean ? res.portalMat : res.excelMat}
               position={[0, 0.29, 0.022]}
             />
+            {/* Sleek lid emblem visible from the front reverse angle (world +Z) */}
+            <mesh position={[0, 0.29, -0.023]} rotation={[0, Math.PI, 0]}>
+              <circleGeometry args={[0.085, 20]} />
+              <meshBasicMaterial color={isClean ? "#1D6E6B" : "#5B646B"} />
+            </mesh>
+            <mesh position={[0, 0.29, -0.025]} rotation={[0, Math.PI, 0]}>
+              <ringGeometry args={[0.086, 0.1, 20]} />
+              <meshBasicMaterial color={isClean ? "#E89A5D" : "#3A4247"} />
+            </mesh>
           </group>
         </group>
       )}
 
-      {/* === ACT 1 ONLY: OFFICE CLUTTER (Spiral Notebook + Pen + Sticky Notes) === */}
+      {/* === ACT 1 ONLY: OFFICE CLUTTER ORIENTED TOWARD ARJUN (-Z) === */}
       {isChaos && (
         <group>
-          <group position={[-0.82, 1.145, 0.24]} rotation={[0, 0.26, 0]}>
+          <group position={[0.84, 1.145, -0.14]} rotation={[0, Math.PI - 0.24, 0]}>
             <InkedMesh geometry={res.notebookGeo} mat={res.notebookMat} inkMat={res.inkMat} />
             <mesh geometry={res.notebookPageGeo} material={res.notebookPageMat} position={[0, 0.023, 0]} />
           </group>
@@ -787,17 +888,17 @@ export const PathvexEnvironment3D: React.FC<PathvexEnvProps> = ({
             geometry={res.penGeo}
             mat={res.penMat}
             inkMat={res.inkMat}
-            position={[-0.56, 1.16, 0.42]}
-            rotation={[0, -0.58 + Math.sin(timeSec * 9) * 0.04, 0]}
+            position={[0.62, 1.16, -0.34]}
+            rotation={[0, Math.PI + 0.52 + Math.sin(timeSec * 9) * 0.04, 0]}
           />
-          <InkedMesh geometry={res.stickyGeo} mat={res.stickyYellowMat} inkMat={res.inkMat} position={[-0.45, 1.132, 0.56]} rotation={[0, 0.3, 0]} />
-          <InkedMesh geometry={res.stickyGeo} mat={res.stickyPinkMat} inkMat={res.inkMat} position={[-1.08, 1.132, -0.18]} rotation={[0, -0.22, 0]} />
+          <InkedMesh geometry={res.stickyGeo} mat={res.stickyYellowMat} inkMat={res.inkMat} position={[0.52, 1.132, -0.46]} rotation={[0, Math.PI - 0.3, 0]} />
+          <InkedMesh geometry={res.stickyGeo} mat={res.stickyPinkMat} inkMat={res.inkMat} position={[1.12, 1.132, 0.24]} rotation={[0, Math.PI + 0.22, 0]} />
         </group>
       )}
 
       {/* === ACT 1 & ACT 3: COFFEE MUG (Cold -> Fresh Steaming Latte) === */}
       {!isStudio && (
-        <group position={[-0.86, 1.135, -0.22]}>
+        <group position={[-1.08, 1.135, 0.42]}>
           <InkedMesh geometry={res.saucerGeo} mat={res.ceramicMat} inkMat={res.inkMat} position={[0, 0.015, 0]} />
           <InkedMesh geometry={res.mugGeo} mat={isClean ? res.mugAccentMat : res.ceramicMat} inkMat={res.inkMat} position={[0, 0.125, 0]} />
           <InkedMesh geometry={res.handleGeo} mat={isClean ? res.mugAccentMat : res.ceramicMat} inkMat={res.inkMat} position={[0.115, 0.125, 0]} rotation={[0, 0, -Math.PI / 2]} />
@@ -818,9 +919,9 @@ export const PathvexEnvironment3D: React.FC<PathvexEnvProps> = ({
         </group>
       )}
 
-      {/* === ACT 1: ROUNDED METALLIC SMARTPHONE + ANIMATED VERTICAL NOTIFICATION STACK === */}
+      {/* === ACT 1: ROUNDED METALLIC SMARTPHONE FACING ARJUN (-Z) + ANIMATED VERTICAL NOTIFICATION STACK === */}
       {isChaos && (
-        <group position={[0.72 + buzzX, 1.155, 0.28]} rotation={[0, -0.28 + buzzRot, 0]}>
+        <group position={[-0.78 + buzzX, 1.155, 0.18]} rotation={[0, Math.PI + 0.26 + buzzRot, 0]}>
           <InkedMesh geometry={res.phoneBodyGeo} mat={res.phoneChassisMat} inkMat={res.inkMat} />
           <mesh geometry={res.phoneBtnGeo} material={res.darkMetalMat} position={[-0.145, 0, -0.1]} />
           <mesh geometry={res.phoneBtnGeo} material={res.darkMetalMat} position={[-0.145, 0, 0.02]} />
@@ -846,7 +947,7 @@ export const PathvexEnvironment3D: React.FC<PathvexEnvProps> = ({
                   <group
                     key={i}
                     position={[wobble, targetY, 0.02 - i * 0.005]}
-                    rotation={[-0.18, 0.2, Math.sin(i * 1.4) * 0.025]}
+                    rotation={[-0.14, -0.18, Math.sin(i * 1.4) * 0.022]}
                     scale={Math.max(0.05, pop * 0.92)}
                   >
                     <mesh geometry={res.notifCardGeo} material={res.notifMats[i]} renderOrder={10 + i} />

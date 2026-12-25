@@ -31,45 +31,52 @@ export function getPathvexCameraPose(
 
   switch (shot) {
     case "top-rpg":
+      // Back-right 3/4 isometric diorama: clearly shows Arjun WORKING at his desk with laptop, notebook & phone facing HIM!
       return {
-        position: lerp3([-3.8 * zv, 4.6, 5.2 * zv], [-2.1 * zv, 3.2, 4.1 * zv], ease),
-        target: lerp3([0.0, 1.15, -0.1], [0.0, 1.25, -0.2], ease),
-        fov: isVertical ? 44 : 38,
+        position: lerp3([3.1 * zv, 4.05, -3.65 * zv], [2.25 * zv, 3.1, -2.95 * zv], ease),
+        target: lerp3([0.0, 1.25, 0.15], [0.0, 1.32, 0.2], ease),
+        fov: isVertical ? 45 : 38,
       };
     case "over-shoulder-arjun":
+      // Back-right corner OTS: Arjun's shoulder/head foreground left, messy Excel + notebook + phone facing HIM!
       return {
-        position: lerp3([-0.9, 2.05, 2.65], [-0.65, 1.98, 2.4], ease),
-        target: [0.05, 1.48, -0.45],
-        fov: isVertical ? 42 : 36,
+        position: lerp3([1.22, 2.34, -2.05], [0.95, 2.2, -1.82], ease),
+        target: [-0.08, 1.38, 0.18],
+        fov: isVertical ? 45 : 38,
       };
     case "broll-phone-macro":
+      // Clean wide side-behind angle framing smartphone + all 5 climbing cards w/ full left/right margins
       return {
-        position: lerp3([0.85, 2.0, 2.48], [0.76, 1.88, 2.2], ease),
-        target: [0.72, 1.46, 0.28],
-        fov: isVertical ? 42 : 36,
+        position: lerp3([-1.42, 2.18, -1.68], [-1.3, 2.08, -1.48], ease),
+        target: [-0.74, 1.56, 0.22],
+        fov: isVertical ? 54 : 42,
       };
     case "first-person-pov":
+      // True Arjun eye-level POV looking straight down/forward across his own Excel screen, notebook & buzzing phone!
       return {
-        position: lerp3([-0.05, 2.38, 0.85], [0.22, 2.18, 0.72], ease),
-        target: lerp3([-0.28, 1.12, -0.05], [0.42, 1.12, 0.15], ease),
-        fov: isVertical ? 54 : 46,
+        position: lerp3([0.12, 2.26, -0.58], [-0.14, 2.12, -0.48], ease),
+        target: lerp3([0.28, 1.18, 0.22], [-0.45, 1.18, 0.22], ease),
+        fov: isVertical ? 56 : 46,
       };
     case "top-eagle":
+      // High bird's-eye slightly behind Arjun: surrounded by chaos oriented cleanly toward HIM
       return {
-        position: lerp3([0.0, 4.35, 1.1], [0.1, 3.8, 0.85], ease),
-        target: [0.0, 1.15, -0.1],
-        fov: isVertical ? 48 : 42,
+        position: lerp3([-0.05, 4.35, -1.55], [0.05, 3.85, -1.2], ease),
+        target: [0.0, 1.15, 0.08],
+        fov: isVertical ? 50 : 42,
       };
     case "closeup-arjun":
+      // Authentic front 180-degree reverse angle for emotional exhaustion / call delivery
       return {
-        position: lerp3([0.28, 2.12, 2.6], [0.12, 2.08, 2.32], ease),
-        target: [0.0, 1.92, -0.55],
+        position: lerp3([0.32, 2.28, 2.55], [0.16, 2.24, 2.3], ease),
+        target: [0.0, 1.96, -0.58],
         fov: isVertical ? 38 : 34,
       };
     case "medium-arjun-phone":
+      // Front reverse angle over the back of his sleek laptop lid while he calls Kabir
       return {
-        position: lerp3([1.25, 2.18, 3.1], [0.85, 2.12, 2.8], ease),
-        target: [0.0, 1.72, -0.45],
+        position: lerp3([1.22, 2.34, 3.05], [0.85, 2.28, 2.75], ease),
+        target: [0.0, 1.82, -0.48],
         fov: isVertical ? 40 : 35,
       };
     case "over-shoulder-kabir":
@@ -103,21 +110,24 @@ export function getPathvexCameraPose(
         fov: lerp(46, 68, ease),
       };
     case "broll-portal-laptop":
+      // Clean wide back-left 3/4 reveal mirroring establishing-clean-desk so ALL 4 Pathvex portal cards fit cleanly!
       return {
-        position: lerp3([-0.12, 1.78, 1.86], [0.0, 1.66, 1.52], ease),
-        target: [0.0, 1.44, 0.08],
-        fov: isVertical ? 42 : 36,
+        position: lerp3([-1.75, 2.32, -2.55], [-2.05, 2.45, -2.85], ease),
+        target: [0.08, 1.46, 0.2],
+        fov: isVertical ? 46 : 38,
       };
     case "establishing-clean-desk":
+      // Wide back-right 3/4 corner: Arjun sits relaxed on the right third while ALL 4 Pathvex portal cards shine clearly!
       return {
-        position: lerp3([0.1, 2.05, 2.45], [0.0, 2.12, 3.35], ease),
-        target: [0.0, 1.62, -0.25],
-        fov: isVertical ? 44 : 38,
+        position: lerp3([1.65, 2.38, -2.45], [2.12, 2.52, -2.85], ease),
+        target: [-0.08, 1.46, 0.2],
+        fov: isVertical ? 46 : 38,
       };
     case "hero-to-camera":
+      // Warm front reverse shot of Arjun smiling over the sleek Pathvex-emblem back lid of his laptop
       return {
-        position: lerp3([0.0, 2.26, 3.12], [0.0, 2.22, 3.35], ease),
-        target: [0.0, 1.72, -0.25],
+        position: lerp3([0.28, 2.38, 3.12], [0.0, 2.32, 3.35], ease),
+        target: [0.0, 1.78, -0.35],
         fov: isVertical ? 40 : 35,
       };
   }
