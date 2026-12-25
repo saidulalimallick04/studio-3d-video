@@ -63,7 +63,7 @@ async def synth_line(
     mp3_path: Path,
     meta_path: Path,
 ) -> tuple[float, list[dict[str, Any]]]:
-    key = hashlib.sha256(f"{text}|{voice}|{rate}|{pitch}|cinema-v1".encode("utf-8")).hexdigest()
+    key = hashlib.sha256(f"{text}|{voice}|{rate}|{pitch}|cinema-v2".encode("utf-8")).hexdigest()
     if mp3_path.exists() and meta_path.exists():
         try:
             c = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -73,6 +73,7 @@ async def synth_line(
             pass
 
     last_err: Exception | None = None
+    raw_mp3 = mp3_path.with_suffix(".raw.mp3")
     for attempt in range(1, 5):
         try:
             audio = bytearray()
@@ -86,8 +87,34 @@ async def synth_line(
                     en = st + max(30.0, float(ch["duration"]) / TICKS_PER_MS)
                     tokens.append({"text": str(ch["text"]).strip(), "startMs": round(st, 1), "endMs": round(en, 1)})
             if audio:
-                mp3_path.write_bytes(bytes(audio))
+                raw_mp3.write_bytes(bytes(audio))
+                # Gently compress artificial mid-sentence dead pauses (>0.24s -> natural 0.09s breath)
+                raw_dur_ms = float(MP3(str(raw_mp3)).info.length) * 1000.0
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-v", "error", "-i", str(raw_mp3),
+                        "-af",
+                        "silenceremove=start_periods=1:start_duration=0.05:start_threshold=-42dB:"
+                        "stop_periods=-1:stop_duration=0.22:stop_threshold=-42dB:stop_silence=0.09",
+                        "-c:a", "libmp3lame", "-q:a", "2",
+                        str(mp3_path),
+                    ],
+                    check=True,
+                )
+                raw_mp3.unlink(missing_ok=True)
                 dur_ms = float(MP3(str(mp3_path)).info.length) * 1000.0
+                if dur_ms < 120.0:
+                    dur_ms = raw_dur_ms
+                # Scale word boundary timestamps proportionally after pause tightening
+                scale = dur_ms / max(1.0, raw_dur_ms)
+                tokens = [
+                    {
+                        "text": t["text"],
+                        "startMs": round(t["startMs"] * scale, 1),
+                        "endMs": round(max(t["startMs"] * scale + 35.0, t["endMs"] * scale), 1),
+                    }
+                    for t in tokens
+                ]
                 if not tokens:
                     words = text.split()
                     cur = 0.0

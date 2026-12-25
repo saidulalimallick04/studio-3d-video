@@ -173,6 +173,7 @@ export const CinemaComposition: React.FC<CinemaCompositionProps> = ({ manifest, 
 
         <CafeEnvironment3D
           timeSec={globalTimeSec}
+          beatProgress={beatProgress}
           lightMood={lightMood}
           phoneBuzz={cfg.phoneBuzz}
           notifCount={cfg.notifCount}
@@ -184,7 +185,7 @@ export const CinemaComposition: React.FC<CinemaCompositionProps> = ({ manifest, 
         {/* BEHEN (Home Baker) — left side of main table */}
         <CafeCharacter3D
           position={[-1.38, 0.0, 0.0]}
-          rotationY={Math.PI * 0.48}
+          rotationY={cfg.ctaButtonText ? Math.PI * 0.3 : Math.PI * 0.48}
           hairStyle="bob"
           skinBase="#E8A26D"
           skinShadow="#C47442"
@@ -203,7 +204,7 @@ export const CinemaComposition: React.FC<CinemaCompositionProps> = ({ manifest, 
         {/* BHAI (Brother — matches user's spiky-haired hero reference!) */}
         <CafeCharacter3D
           position={[1.38, 0.0, 0.0]}
-          rotationY={-Math.PI * 0.48}
+          rotationY={cfg.ctaButtonText ? -Math.PI * 0.3 : -Math.PI * 0.48}
           hairStyle="spiky"
           skinBase="#E89A5D"
           skinShadow="#C9703E"
@@ -219,7 +220,7 @@ export const CinemaComposition: React.FC<CinemaCompositionProps> = ({ manifest, 
           showSticker
         />
 
-        {/* AAP (Web Designer — walks over from next table with laptop!) */}
+        {/* AAP (Web Designer — walks over from next table with laptop & glasses!) */}
         <CafeCharacter3D
           position={[aapX, 0.0, aapZ]}
           rotationY={aapRotY}
@@ -229,6 +230,7 @@ export const CinemaComposition: React.FC<CinemaCompositionProps> = ({ manifest, 
           hairColor="#1C1512"
           shirtColor="#3C5E58"
           shirtHighlight="#2A443F"
+          glasses
           mood={aapState.mood}
           pose={aapState.pose}
           timeSec={globalTimeSec}
@@ -310,12 +312,13 @@ export const CinemaComposition: React.FC<CinemaCompositionProps> = ({ manifest, 
             style={{
               fontFamily: '"Inter", sans-serif',
               fontWeight: 900,
-              fontSize: isVertical ? 68 : 56,
+              fontSize: isVertical ? 60 : 56,
               lineHeight: 1.08,
               textAlign: "center",
+              textWrap: "balance",
               color: "#F5EDE1",
               textShadow: "0 6px 0 #0B0908, -2px -2px 0 #0B0908, 2px -2px 0 #0B0908, -2px 2px 0 #0B0908",
-              maxWidth: isVertical ? 820 : 1100,
+              maxWidth: isVertical ? 900 : 1100,
               transform: `scale(${0.88 + 0.12 * textPop})`,
             }}
           >

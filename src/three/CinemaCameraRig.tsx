@@ -77,10 +77,10 @@ export function getCameraPoseForShot(
         fov: 40 * fovScale,
       };
     case "broll-phone-macro":
-      // Dramatic tight B-roll framing vibrating phone + full stack of 3D notification cards
+      // Dramatic tight B-roll framing rounded smartphone + full vertical animated notification stack
       return {
-        position: addBreath([lerp(-0.18, -0.48, p), lerp(1.68, 1.6, p), lerp(1.98, 1.72, p)]),
-        target: [-0.42, 1.22, 0.22],
+        position: addBreath([lerp(-0.18, -0.45, p), lerp(1.92, 1.82, p), lerp(2.55, 2.28, p)]),
+        target: [-0.42, 1.46, 0.22],
         fov: 40 * fovScale,
       };
     case "broll-coffee-cold":
@@ -117,11 +117,11 @@ export function getCameraPoseForShot(
         fov: 40 * fovScale,
       };
     case "hero-to-camera":
-      // Aap directly to camera in foreground, Behen & Bhai warmly visible smiling behind
+      // Aap directly to camera in foreground, laptop ORDER NOW clearly visible above captions
       return {
-        position: addBreath([0.08, 1.98, lerp(2.65, 2.38, p)]),
-        target: [0.0, 1.85, -0.55],
-        fov: 36 * fovScale,
+        position: addBreath([0.08, 1.98, lerp(3.15, 2.82, p)]),
+        target: [0.0, 1.62, -0.45],
+        fov: 38 * fovScale,
       };
   }
 }
