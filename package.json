@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.5",
+    "@fontsource/luckiest-guy": "^6.0.0",
     "@fontsource/noto-sans-bengali": "^5.2.5",
     "@fontsource/noto-sans-devanagari": "^5.2.5",
     "@react-three/drei": "^10.7.0",

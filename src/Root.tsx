@@ -7,10 +7,12 @@ import "@fontsource/noto-sans-devanagari/700.css";
 import "@fontsource/noto-sans-devanagari/800.css";
 import "@fontsource/noto-sans-bengali/700.css";
 import "@fontsource/noto-sans-bengali/800.css";
+import "@fontsource/luckiest-guy/400.css";
 
 import { VideoComposition } from "./VideoComposition";
 import { CinemaComposition } from "./CinemaComposition";
 import { PathvexComposition } from "./PathvexComposition";
+import { SamiIntroComposition } from "./SamiIntroComposition";
 import type { VideoCompositionProps } from "./schema/videoManifest";
 import { VideoManifestSchema } from "./schema/videoManifest";
 import type { CinemaCompositionProps } from "./schema/cinemaManifest";
@@ -165,6 +167,14 @@ export const RemotionRoot: React.FC = () => {
             height,
           };
         }}
+      />
+      <Composition
+        id="SamiIntro"
+        component={SamiIntroComposition}
+        durationInFrames={270}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
