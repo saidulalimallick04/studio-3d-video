@@ -91,6 +91,17 @@ export const ComicSceneRenderer: React.FC<ComicSceneRendererProps> = ({
   // Subtle comic entrance flash/wipe scale on scene start
   const bgScale = lerp(1.05, 1.0, easeOutExpo(windowProgress(timeSec, 0, 0.6)));
 
+  const effectiveStyle: StyleConfig = config.speaker
+    ? {
+        ...style,
+        shirtColor: config.speaker.shirtColor ?? style.shirtColor,
+        shirtHighlight: config.speaker.shirtHighlight ?? style.shirtHighlight,
+        hairColor: config.speaker.hairColor ?? style.hairColor,
+        skinBase: config.speaker.skinBase ?? style.skinBase,
+        skinShadow: config.speaker.skinShadow ?? style.skinShadow,
+      }
+    : style;
+
   return (
     <AbsoluteFill style={{ backgroundColor: sceneBg, overflow: "hidden" }}>
       {/* Layered muted taupe comic backdrop + subtle radial vignette + halftone dots */}
@@ -156,7 +167,7 @@ export const ComicSceneRenderer: React.FC<ComicSceneRendererProps> = ({
         <directionalLight position={[4, 6, 7]} intensity={1.4} />
 
         <ComicCharacter3D
-          style={style}
+          style={effectiveStyle}
           emotion={config.emotion}
           pose={config.pose}
           timeSec={timeSec}
@@ -164,6 +175,7 @@ export const ComicSceneRenderer: React.FC<ComicSceneRendererProps> = ({
           lipSyncAmp={lipSyncAmp}
           position={charPos}
           scale={charScale}
+          showEarring={config.speaker?.earring ?? true}
         />
 
         {config.cardImage ? (

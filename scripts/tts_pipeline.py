@@ -298,6 +298,7 @@ async def run_pipeline(manifest_path: Path, lang: str, out_dir: Path, srt_out: P
         tail_out_ms = float(pad.get("tailOut", 0.55)) * 1000.0
 
         scene_voice = (scene.get("voiceOverride") or {}).get(lang) or voice
+        scene_pitch = (scene.get("voicePitchOverride") or {}).get(lang) or pitch
         mp3_path = out_dir / f"{scene_id}.mp3"
         cache_path = out_dir / f"{scene_id}.meta.json"
 
@@ -305,7 +306,7 @@ async def run_pipeline(manifest_path: Path, lang: str, out_dir: Path, srt_out: P
             text=narration,
             voice=scene_voice,
             rate=rate,
-            pitch=pitch,
+            pitch=scene_pitch,
             out_mp3=mp3_path,
             meta_cache=cache_path,
         )
@@ -313,11 +314,35 @@ async def run_pipeline(manifest_path: Path, lang: str, out_dir: Path, srt_out: P
         lip_sync = extract_lip_sync_envelope(mp3_path, fps=fps)
 
         total_scene_ms = lead_in_ms + audio_dur_ms + tail_out_ms
-        duration_frames = max(int(round(fps * 2.0)), int(np.ceil((total_scene_ms / 1000.0) * fps)))
+        duration_frames = max(int(round(fps * 1.8)), int(np.ceil((total_scene_ms / 1000.0) * fps)))
         snapped_scene_ms = (duration_frames / fps) * 1000.0
 
+        # If captionText is provided (e.g., Romanized Hinglish over Devanagari audio),
+        # preserve the natural spoken MP3 timing window while displaying captionText words.
+        caption_override = (scene.get("captionText") or {}).get(lang)
+        if caption_override:
+            cap_words = [w for w in caption_override.split() if w.strip()]
+            span_start = raw_tokens[0]["startMs"] if raw_tokens else 0.0
+            span_end = raw_tokens[-1]["endMs"] if raw_tokens else audio_dur_ms
+            span_ms = max(120.0, span_end - span_start)
+            total_len = sum(max(1, len(w)) for w in cap_words) or 1
+            cur = span_start
+            display_tokens = []
+            for w in cap_words:
+                w_span = (max(1, len(w)) / total_len) * span_ms
+                display_tokens.append(
+                    {
+                        "text": w,
+                        "startMs": round(cur, 1),
+                        "endMs": round(cur + max(40.0, w_span), 1),
+                    }
+                )
+                cur += w_span
+        else:
+            display_tokens = raw_tokens
+
         words_with_offsets = []
-        for tok in raw_tokens:
+        for tok in display_tokens:
             rel_start = lead_in_ms + tok["startMs"]
             rel_end = lead_in_ms + tok["endMs"]
             words_with_offsets.append(

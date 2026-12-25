@@ -35,6 +35,27 @@ export const ComicSideProp3D: React.FC<ComicPropProps> = ({
     const cubeGeo = ensureSmoothNormals(new THREE.BoxGeometry(0.82, 0.82, 0.82));
     const beamGeo = ensureSmoothNormals(new THREE.CylinderGeometry(0.045, 0.045, 0.92, 10));
 
+    // Chai cup geometries (kulhad/ceramic mug + handle + saucer + tea liquid + steam wisps)
+    const cupBodyGeo = ensureSmoothNormals(new THREE.CylinderGeometry(0.58, 0.44, 0.98, 24));
+    const cupRimGeo = ensureSmoothNormals(new THREE.TorusGeometry(0.57, 0.055, 10, 24));
+    const cupHandleGeo = ensureSmoothNormals(new THREE.TorusGeometry(0.32, 0.075, 10, 20, Math.PI * 1.15));
+    const saucerGeo = ensureSmoothNormals(new THREE.CylinderGeometry(0.86, 0.72, 0.12, 24));
+    const teaDiscGeo = ensureSmoothNormals(new THREE.CylinderGeometry(0.52, 0.52, 0.06, 24));
+    const steamWispGeo = ensureSmoothNormals(new THREE.CapsuleGeometry(0.075, 0.34, 6, 10));
+
+    // Loader segmented pill geometry
+    const loaderPillGeo = ensureSmoothNormals(new THREE.CapsuleGeometry(0.11, 0.28, 6, 10));
+
+    // Laptop geometries
+    const laptopBaseGeo = ensureSmoothNormals(new THREE.BoxGeometry(1.75, 0.12, 1.12));
+    const laptopLidGeo = ensureSmoothNormals(new THREE.BoxGeometry(1.75, 1.18, 0.1));
+    const laptopScreenGeo = new THREE.PlaneGeometry(1.52, 0.96);
+    const uiBarWideGeo = new THREE.PlaneGeometry(1.18, 0.22);
+    const uiCardGeo = new THREE.PlaneGeometry(0.36, 0.42);
+    const checkStemGeo = new THREE.BoxGeometry(0.11, 0.3, 0.04);
+    const checkLongGeo = new THREE.BoxGeometry(0.11, 0.52, 0.04);
+    const miniRingGeo = ensureSmoothNormals(new THREE.TorusGeometry(0.24, 0.055, 8, 20, Math.PI * 1.45));
+
     // 4-point comic spark star
     const starShape = new THREE.Shape();
     const outer = 0.55;
@@ -70,10 +91,28 @@ export const ComicSideProp3D: React.FC<ComicPropProps> = ({
       deepShadowColor: "#AEA290",
       lightDir: [0.55, 0.72, 0.85],
     });
+    const chaiLiquidMat = createComicToonMaterial({
+      color: "#C8874B",
+      shadowColor: "#9A602D",
+      deepShadowColor: "#6B3D18",
+      lightDir: [0.5, 0.8, 0.6],
+    });
+    const terracottaMat = createComicToonMaterial({
+      color: "#B86035",
+      shadowColor: "#8C421E",
+      deepShadowColor: "#5C2610",
+      lightDir: [0.55, 0.72, 0.85],
+    });
     const slateMat = createComicToonMaterial({
       color: "#52635D",
       shadowColor: "#33403B",
       deepShadowColor: "#1F2825",
+      lightDir: [0.55, 0.72, 0.85],
+    });
+    const greenMat = createComicToonMaterial({
+      color: "#5CA36F",
+      shadowColor: "#3A7A4C",
+      deepShadowColor: "#245431",
       lightDir: [0.55, 0.72, 0.85],
     });
     const darkMat = createComicToonMaterial({
@@ -83,6 +122,13 @@ export const ComicSideProp3D: React.FC<ComicPropProps> = ({
       rimColor: "#5C544B",
       rimStrength: 0.7,
     });
+    const screenDarkMat = new THREE.MeshBasicMaterial({ color: "#1A191B" });
+    const screenFastMat = new THREE.MeshBasicMaterial({ color: "#EEF5EC" });
+    const steamMat = new THREE.MeshBasicMaterial({ color: "#FAF5EE" });
+    const greenFlatMat = new THREE.MeshBasicMaterial({ color: "#3A9455" });
+    const accentFlatMat = new THREE.MeshBasicMaterial({ color: style.accentColor });
+    const cardMutedMat = new THREE.MeshBasicMaterial({ color: "#C9DCC7" });
+
     const inkMat = createInkOutlineMaterial(style.inkColor, 0.035, 0);
     const stickerMat = createInkOutlineMaterial(style.stickerColor, 0.09, 0.0022, THREE.BackSide);
 
@@ -93,11 +139,35 @@ export const ComicSideProp3D: React.FC<ComicPropProps> = ({
       coreGeo,
       cubeGeo,
       beamGeo,
+      cupBodyGeo,
+      cupRimGeo,
+      cupHandleGeo,
+      saucerGeo,
+      teaDiscGeo,
+      steamWispGeo,
+      loaderPillGeo,
+      laptopBaseGeo,
+      laptopLidGeo,
+      laptopScreenGeo,
+      uiBarWideGeo,
+      uiCardGeo,
+      checkStemGeo,
+      checkLongGeo,
+      miniRingGeo,
       starGeo,
       accentMat,
       creamMat,
+      chaiLiquidMat,
+      terracottaMat,
       slateMat,
+      greenMat,
       darkMat,
+      screenDarkMat,
+      screenFastMat,
+      steamMat,
+      greenFlatMat,
+      accentFlatMat,
+      cardMutedMat,
       inkMat,
       stickerMat,
     };
@@ -105,8 +175,8 @@ export const ComicSideProp3D: React.FC<ComicPropProps> = ({
 
   if (propType === "none") return null;
 
-  const enter = easeOutBack(windowProgress(timeSec, 0.18, 0.55), 1.6);
-  const bob = Math.sin(globalTimeSec * 2.4) * 0.12;
+  const enter = easeOutBack(windowProgress(timeSec, 0.14, 0.5), 1.55);
+  const bob = Math.sin(globalTimeSec * 2.4) * 0.1;
   const s = Math.max(0.001, scale * enter);
 
   const renderPart = (
@@ -133,6 +203,93 @@ export const ComicSideProp3D: React.FC<ComicPropProps> = ({
 
   return (
     <group position={[position[0], position[1] + bob, position[2]]} scale={s}>
+      {propType === "3d-chai-cup" && (
+        <group rotation={[0.24, Math.sin(globalTimeSec * 0.9) * 0.18 - 0.15, -0.04]} scale={0.9}>
+          {/* Saucer */}
+          {renderPart(resources.saucerGeo, resources.creamMat, [0, -0.54, 0])}
+          {/* Terracotta kulhad / mug body */}
+          {renderPart(resources.cupBodyGeo, resources.terracottaMat, [0, 0, 0])}
+          {/* Cream lip rim */}
+          {renderPart(resources.cupRimGeo, resources.creamMat, [0, 0.49, 0], [Math.PI / 2, 0, 0], 1, false)}
+          {/* Warm milky chai surface */}
+          {renderPart(resources.teaDiscGeo, resources.chaiLiquidMat, [0, 0.45, 0], [0, 0, 0], 1, false)}
+          {/* Handle */}
+          {renderPart(resources.cupHandleGeo, resources.terracottaMat, [0.54, 0.04, 0], [0, 0, -Math.PI * 0.56])}
+          {/* Rising animated cel-shaded steam wisps kept neatly inside frame */}
+          {[-0.22, 0.02, 0.24].map((sx, i) => {
+            const cycle = (globalTimeSec * 0.85 + i * 0.34) % 1;
+            const sy = 0.64 + cycle * 0.46;
+            const sway = Math.sin(globalTimeSec * 3.5 + i * 1.9) * 0.08;
+            const sc = Math.sin(cycle * Math.PI) * 0.68 + 0.12;
+            return renderPart(
+              resources.steamWispGeo,
+              resources.steamMat,
+              [sx + sway, sy, 0.05],
+              [0, 0, sway * 1.4],
+              [sc * 0.85, sc, sc * 0.85],
+              false
+            );
+          })}
+        </group>
+      )}
+
+      {propType === "3d-loader" && (
+        <group rotation={[0.08, Math.sin(globalTimeSec * 0.8) * 0.14, 0]} scale={0.76}>
+          {Array.from({ length: 8 }).map((_, i) => {
+            const angle = (i * Math.PI * 2) / 8;
+            const radius = 0.82;
+            const activeIdx = Math.floor(globalTimeSec * 3.2) % 8;
+            const dist = (i - activeIdx + 8) % 8;
+            const mat =
+              dist === 0
+                ? resources.accentMat
+                : dist === 1
+                ? resources.creamMat
+                : resources.darkMat;
+            return renderPart(
+              resources.loaderPillGeo,
+              mat,
+              [Math.sin(angle) * radius, Math.cos(angle) * radius, 0],
+              [0, 0, -angle],
+              dist === 0 ? 1.18 : 0.94
+            );
+          })}
+        </group>
+      )}
+
+      {propType === "3d-laptop" && (
+        <group rotation={[0.24, Math.sin(globalTimeSec * 0.75) * 0.16 - 0.18, 0.02]} scale={0.92}>
+          {renderPart(resources.laptopBaseGeo, resources.darkMat, [0, -0.52, 0.36])}
+          <group position={[0, 0.05, -0.18]} rotation={[-0.14, 0, 0]}>
+            {renderPart(resources.laptopLidGeo, resources.slateMat, [0, 0, 0])}
+            <mesh geometry={resources.laptopScreenGeo} material={resources.screenDarkMat} position={[0, 0, 0.06]} renderOrder={3} />
+            <group position={[0, 0.02, 0.095]} rotation={[0, 0, -globalTimeSec * 2.6]}>
+              {renderPart(resources.miniRingGeo, resources.accentMat, [0, 0, 0], [0, 0, 0], 1.15, false)}
+            </group>
+          </group>
+        </group>
+      )}
+
+      {propType === "3d-fast-site" && (
+        <group rotation={[0.16, Math.sin(globalTimeSec * 0.9) * 0.16 - 0.14, 0.02]} scale={0.92}>
+          {renderPart(resources.laptopBaseGeo, resources.creamMat, [0, -0.52, 0.36])}
+          <group position={[0, 0.05, -0.18]} rotation={[-0.12, 0, 0]}>
+            {renderPart(resources.laptopLidGeo, resources.darkMat, [0, 0, 0])}
+            <mesh geometry={resources.laptopScreenGeo} material={resources.screenFastMat} position={[0, 0, 0.06]} renderOrder={3} />
+            <mesh geometry={resources.uiBarWideGeo} material={resources.accentFlatMat} position={[0, 0.24, 0.075]} renderOrder={4} />
+            <mesh geometry={resources.uiCardGeo} material={resources.cardMutedMat} position={[-0.4, -0.16, 0.075]} renderOrder={4} />
+            <mesh geometry={resources.uiCardGeo} material={resources.cardMutedMat} position={[0, -0.16, 0.075]} renderOrder={4} />
+            <mesh geometry={resources.uiCardGeo} material={resources.greenFlatMat} position={[0.4, -0.16, 0.075]} renderOrder={4} />
+            {/* Centered speed checkmark badge */}
+            <group position={[0.72, 0.48, 0.22]} scale={easeOutBack(windowProgress(timeSec, 0.35, 0.45), 1.8)}>
+              {renderPart(resources.nodeGeo, resources.greenMat, [0, 0, 0], [0, 0, 0], 1.45)}
+              <mesh geometry={resources.checkStemGeo} material={resources.steamMat} position={[-0.11, -0.07, 0.37]} rotation={[0, 0, 0.72]} scale={[0.78, 0.78, 1]} renderOrder={4} />
+              <mesh geometry={resources.checkLongGeo} material={resources.steamMat} position={[0.06, -0.02, 0.37]} rotation={[0, 0, -0.68]} scale={[0.78, 0.78, 1]} renderOrder={4} />
+            </group>
+          </group>
+        </group>
+      )}
+
       {propType === "3d-globe" && (
         <group rotation={[0.25, globalTimeSec * 0.65, 0.12]}>
           {renderPart(resources.icosaGeo, resources.slateMat)}
@@ -224,9 +381,6 @@ interface DieCutImageCardProps {
   globalTimeSec: number;
 }
 
-/**
- * Optional 3D parallax die-cut card for user-supplied PNG illustrations.
- */
 export const DieCutImageCard3D: React.FC<DieCutImageCardProps> = ({
   imagePath,
   style,
@@ -247,22 +401,18 @@ export const DieCutImageCard3D: React.FC<DieCutImageCardProps> = ({
       rotation={[0.04, tiltY, -0.04]}
       scale={Math.max(0.001, enter)}
     >
-      {/* Hard comic shadow plane */}
       <mesh position={[0.14, -0.14, -0.08]}>
         <planeGeometry args={[2.15, 2.15]} />
         <meshBasicMaterial color={style.inkColor} />
       </mesh>
-      {/* Thick ink border */}
       <mesh position={[0, 0, -0.03]}>
         <planeGeometry args={[2.22, 2.22]} />
         <meshBasicMaterial color={style.inkColor} />
       </mesh>
-      {/* Cream die-cut matte frame */}
       <mesh position={[0, 0, -0.015]}>
         <planeGeometry args={[2.08, 2.08]} />
         <meshBasicMaterial color={style.stickerColor} />
       </mesh>
-      {/* Artwork texture */}
       <mesh>
         <planeGeometry args={[1.9, 1.9]} />
         <meshBasicMaterial map={texture} />

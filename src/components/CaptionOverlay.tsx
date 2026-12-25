@@ -59,31 +59,36 @@ export const CaptionOverlay: React.FC<CaptionOverlayProps> = ({
   const enterT = clamp01((currentMs - pageStartMs + 100) / 200);
   const popScale = easeOutBack(enterT, 1.35);
 
+  // Detect Romanized Hinglish inside `hi` or `bn` projects to render crisp Inter bold
+  const isAsciiCaption = pageWords.every((w) => /^[\x00-\x7F…→·’‘“”]+$/.test(w.text));
+  const resolvedFont = isAsciiCaption ? FONT_MAP.en : FONT_MAP[lang];
+
   return (
     <AbsoluteFill
       style={{
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: isVertical ? 148 : 56,
+        // Extra bottom/right clearance on 9:16 for Instagram Reels action buttons
+        paddingBottom: isVertical ? 210 : 56,
         paddingLeft: isVertical ? 48 : 80,
-        paddingRight: isVertical ? 48 : 80,
+        paddingRight: isVertical ? 104 : 80,
         pointerEvents: "none",
       }}
     >
       <div
         style={{
-          fontFamily: FONT_MAP[lang],
+          fontFamily: resolvedFont,
           backgroundColor: style.stickerColor,
           border: `4px solid ${style.inkColor}`,
           boxShadow: `6px 6px 0px ${style.inkColor}`,
           borderRadius: 20,
-          padding: isVertical ? "18px 28px" : "14px 30px",
-          maxWidth: isVertical ? "94%" : "78%",
+          padding: isVertical ? "18px 26px" : "14px 30px",
+          maxWidth: isVertical ? "96%" : "78%",
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "center",
-          gap: isVertical ? "8px 14px" : "6px 12px",
+          gap: isVertical ? "8px 12px" : "6px 12px",
           transform: `translateY(${(1 - enterT) * 14}px) scale(${0.92 + 0.08 * popScale})`,
         }}
       >
@@ -95,9 +100,9 @@ export const CaptionOverlay: React.FC<CaptionOverlayProps> = ({
             <span
               key={`${globalIdx}-${w.text}`}
               style={{
-                fontSize: isVertical ? 46 : 38,
+                fontSize: isVertical ? 44 : 38,
                 fontWeight: 800,
-                lineHeight: lang === "en" ? 1.18 : 1.38,
+                lineHeight: isAsciiCaption ? 1.18 : 1.38,
                 padding: isActive ? "2px 10px" : "2px 4px",
                 borderRadius: 10,
                 color: isActive ? style.inkColor : isSpoken ? "#2B241E" : "#5A4F45",

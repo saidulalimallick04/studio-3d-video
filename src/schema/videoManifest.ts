@@ -51,8 +51,36 @@ export const PropTypeSchema = z.enum([
   "3d-globe",
   "3d-code-nodes",
   "3d-spark",
+  "3d-chai-cup",
+  "3d-loader",
+  "3d-laptop",
+  "3d-fast-site",
 ]);
 export type PropType = z.infer<typeof PropTypeSchema>;
+
+export const SfxCueSchema = z.enum([
+  "none",
+  "chime",
+  "whoosh",
+  "pop",
+  "loader-ticks",
+  "cup-clink",
+  "record-scratch",
+  "laptop-thud",
+  "fast-whoosh",
+]);
+export type SfxCue = z.infer<typeof SfxCueSchema>;
+
+export const SpeakerStyleSchema = z.object({
+  name: z.string().min(1),
+  shirtColor: z.string().optional(),
+  shirtHighlight: z.string().optional(),
+  hairColor: z.string().optional(),
+  skinBase: z.string().optional(),
+  skinShadow: z.string().optional(),
+  earring: z.boolean().optional(),
+});
+export type SpeakerStyle = z.infer<typeof SpeakerStyleSchema>;
 
 export const SceneTypeSchema = z.enum([
   "character-intro",
@@ -70,10 +98,13 @@ export const SceneConfigSchema = z.object({
   cameraPreset: CameraPresetSchema.default("three-quarter"),
   accentBg: z.string().optional(),
   propType: PropTypeSchema.default("none"),
+  sfxCue: SfxCueSchema.optional(),
+  speaker: SpeakerStyleSchema.optional(),
   cardImage: z.string().optional(),
   cardLabel: LocalizedTextSchema.optional(),
   headline: LocalizedTextSchema.optional(),
   narration: LocalizedTextSchema,
+  captionText: LocalizedTextSchema.optional(),
   durationPadSec: z
     .object({
       leadIn: z.number().min(0).max(3).default(0.35),
@@ -81,6 +112,13 @@ export const SceneConfigSchema = z.object({
     })
     .optional(),
   voiceOverride: z
+    .object({
+      en: z.string().optional(),
+      hi: z.string().optional(),
+      bn: z.string().optional(),
+    })
+    .optional(),
+  voicePitchOverride: z
     .object({
       en: z.string().optional(),
       hi: z.string().optional(),

@@ -1,21 +1,31 @@
 import React from "react";
 import { Audio, Sequence, staticFile, useVideoConfig } from "remotion";
-import type { VideoManifest, VideoTimeline } from "../schema/videoManifest";
+import type { SfxCue, VideoManifest, VideoTimeline } from "../schema/videoManifest";
 
 interface AudioMixerProps {
   manifest: VideoManifest;
   timeline: VideoTimeline;
 }
 
+const SFX_FILE_MAP: Record<Exclude<SfxCue, "none">, { file: string; sec: number; vol: number }> = {
+  chime: { file: "audio/sfx-chime.wav", sec: 1.1, vol: 0.85 },
+  whoosh: { file: "audio/sfx-whoosh.wav", sec: 0.6, vol: 0.75 },
+  pop: { file: "audio/sfx-pop.wav", sec: 0.3, vol: 0.6 },
+  "loader-ticks": { file: "audio/sfx-loader-ticks.wav", sec: 1.2, vol: 0.95 },
+  "cup-clink": { file: "audio/sfx-cup-clink.wav", sec: 0.65, vol: 0.9 },
+  "record-scratch": { file: "audio/sfx-record-scratch.wav", sec: 0.6, vol: 0.88 },
+  "laptop-thud": { file: "audio/sfx-laptop-thud.wav", sec: 0.5, vol: 0.95 },
+  "fast-whoosh": { file: "audio/sfx-fast-whoosh.wav", sec: 0.65, vol: 0.92 },
+};
+
 /**
  * Mixes per-scene edge-tts voiceovers, looped ambient BGM with smooth
- * frame-driven auto-ducking during active speech, and comic transition SFX.
+ * frame-driven auto-ducking during active speech, and scene-specific SFX cues.
  */
 export const AudioMixer: React.FC<AudioMixerProps> = ({ manifest, timeline }) => {
   const { fps } = useVideoConfig();
   const { bgmEnabled, bgmVolume, duckVolume, sfxEnabled, sfxVolume } = manifest.audio;
 
-  // Build active speech frame intervals for auto-ducking BGM
   const speechRanges = timeline.scenes.map((s) => ({
     start: s.startFrame + Math.round((s.leadInMs / 1000) * fps),
     end: s.startFrame + Math.round(((s.leadInMs + s.audioDurationMs) / 1000) * fps),
@@ -49,9 +59,12 @@ export const AudioMixer: React.FC<AudioMixerProps> = ({ manifest, timeline }) =>
 
       {timeline.scenes.map((scene, idx) => {
         const leadInFrames = Math.round((scene.leadInMs / 1000) * fps);
+        const cfg = manifest.scenes[idx];
+        const cue: SfxCue | undefined = cfg?.sfxCue;
+        const cueSpec = cue && cue !== "none" ? SFX_FILE_MAP[cue] : undefined;
+
         return (
           <React.Fragment key={scene.id}>
-            {/* Scene voiceover MP3 */}
             <Sequence
               from={scene.startFrame + leadInFrames}
               durationInFrames={Math.max(1, scene.durationFrames - leadInFrames)}
@@ -59,18 +72,26 @@ export const AudioMixer: React.FC<AudioMixerProps> = ({ manifest, timeline }) =>
               <Audio src={staticFile(scene.audioFile)} volume={1.0} />
             </Sequence>
 
-            {/* Opening chime or transition whoosh + prop pop */}
-            {sfxEnabled && idx === 0 && (
-              <Sequence from={0} durationInFrames={Math.round(fps * 1.1)}>
-                <Audio src={staticFile("audio/sfx-chime.wav")} volume={sfxVolume * 0.85} />
+            {sfxEnabled && cueSpec ? (
+              <Sequence from={scene.startFrame} durationInFrames={Math.round(fps * cueSpec.sec)}>
+                <Audio src={staticFile(cueSpec.file)} volume={sfxVolume * cueSpec.vol} />
               </Sequence>
+            ) : (
+              <>
+                {sfxEnabled && idx === 0 && (
+                  <Sequence from={0} durationInFrames={Math.round(fps * 1.1)}>
+                    <Audio src={staticFile("audio/sfx-chime.wav")} volume={sfxVolume * 0.85} />
+                  </Sequence>
+                )}
+                {sfxEnabled && idx > 0 && (
+                  <Sequence from={Math.max(0, scene.startFrame - 2)} durationInFrames={Math.round(fps * 0.6)}>
+                    <Audio src={staticFile("audio/sfx-whoosh.wav")} volume={sfxVolume * 0.75} />
+                  </Sequence>
+                )}
+              </>
             )}
-            {sfxEnabled && idx > 0 && (
-              <Sequence from={Math.max(0, scene.startFrame - 2)} durationInFrames={Math.round(fps * 0.6)}>
-                <Audio src={staticFile("audio/sfx-whoosh.wav")} volume={sfxVolume * 0.75} />
-              </Sequence>
-            )}
-            {sfxEnabled && manifest.scenes[idx]?.propType !== "none" && (
+
+            {sfxEnabled && !cueSpec && cfg?.propType !== "none" && (
               <Sequence from={scene.startFrame + Math.round(fps * 0.22)} durationInFrames={Math.round(fps * 0.3)}>
                 <Audio src={staticFile("audio/sfx-pop.wav")} volume={sfxVolume * 0.6} />
               </Sequence>

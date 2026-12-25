@@ -45,6 +45,7 @@ export interface ComicCharacter3DProps {
   lipSyncAmp: number;
   position?: [number, number, number];
   scale?: number;
+  showEarring?: boolean;
 }
 
 /**
@@ -52,7 +53,7 @@ export interface ComicCharacter3DProps {
  * - Clean warm tan forehead & angular jawline + sharp black neck cast shadow
  * - Layered spiky swept dark-espresso hair crown sitting cleanly ABOVE brows
  * - Bold angled eyebrows, half-lid stylized comic eyes with crisp sclera & blink
- * - Clearly visible stylized ear with black stud earring on viewer's left
+ * - Clearly visible stylized ear with optional black stud earring on viewer's left
  * - Sleek matte charcoal crewneck tee with raised collar & ink fold lines
  * - Symmetrical unified cream die-cut sticker border + crisp jet-black ink outline
  */
@@ -65,6 +66,7 @@ export const ComicCharacter3D: React.FC<ComicCharacter3DProps> = ({
   lipSyncAmp,
   position = [0, 0, 0],
   scale = 1,
+  showEarring = true,
 }) => {
   const resources = useMemo(() => {
     // 1. Sculpted stylized angular head
@@ -523,13 +525,15 @@ export const ComicCharacter3D: React.FC<ComicCharacter3DProps> = ({
             scale={[0.74, 1.05, 1]}
             renderOrder={3}
           />
-          <ComicPart
-            geometry={resources.earringGeo}
-            toonMat={resources.blackFlatMat}
-            inkMat={resources.inkMat}
-            position={[0.0, -0.18, 0.115]}
-            withSticker={false}
-          />
+          {showEarring && (
+            <ComicPart
+              geometry={resources.earringGeo}
+              toonMat={resources.blackFlatMat}
+              inkMat={resources.inkMat}
+              position={[0.0, -0.18, 0.115]}
+              withSticker={false}
+            />
+          )}
         </group>
 
         {/* Left Ear (Viewer's Right) */}

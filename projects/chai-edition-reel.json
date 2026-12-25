@@ -1,0 +1,317 @@
+{
+  "projectId": "chai-edition-reel",
+  "title": {
+    "en": "Website Speed Reel: Chai Edition",
+    "hi": "Website Speed Reel: Chai Edition",
+    "bn": "ওয়েবসাইট স্পিড রিল: চা এডিশন"
+  },
+  "fps": 30,
+  "aspect": "9:16",
+  "quality": "hd",
+  "style": {
+    "bgColor": "#8E7F70",
+    "bgAccent": "#B59D86",
+    "inkColor": "#0B0908",
+    "stickerColor": "#F5EDE1",
+    "skinBase": "#E89A5D",
+    "skinShadow": "#C9703E",
+    "hairColor": "#171210",
+    "hairHighlight": "#3A2922",
+    "shirtColor": "#141312",
+    "shirtHighlight": "#2A2623",
+    "accentColor": "#D97E3E",
+    "halftoneOpacity": 0.15
+  },
+  "voices": {
+    "en": { "voice": "en-IN-PrabhatNeural", "rate": "+10%", "pitch": "+0Hz" },
+    "hi": { "voice": "hi-IN-MadhurNeural", "rate": "+12%", "pitch": "+0Hz" },
+    "bn": { "voice": "bn-IN-BashkarNeural", "rate": "+8%", "pitch": "+0Hz" }
+  },
+  "audio": {
+    "bgmEnabled": true,
+    "bgmVolume": 0.2,
+    "duckVolume": 0.06,
+    "sfxEnabled": true,
+    "sfxVolume": 0.42
+  },
+  "scenes": [
+    {
+      "id": "hook-loader",
+      "type": "character-intro",
+      "emotion": "curious",
+      "pose": "thinking",
+      "cameraPreset": "close-up",
+      "accentBg": "#665C52",
+      "propType": "3d-loader",
+      "sfxCue": "loader-ticks",
+      "speaker": {
+        "name": "Rohan",
+        "shirtColor": "#141312",
+        "shirtHighlight": "#2A2623",
+        "earring": true
+      },
+      "headline": {
+        "en": "How long will you wait?",
+        "hi": "Kitna wait karoge?",
+        "bn": "কতক্ষণ অপেক্ষা করবে?"
+      },
+      "narration": {
+        "en": "How long will you wait?",
+        "hi": "कितना वेट करोगे?",
+        "bn": "কতক্ষণ অপেক্ষা করবে?"
+      },
+      "captionText": {
+        "en": "How long will you wait?",
+        "hi": "Kitna wait karoge?",
+        "bn": "কতক্ষণ অপেক্ষা করবে?"
+      },
+      "durationPadSec": { "leadIn": 0.35, "tailOut": 0.2 }
+    },
+    {
+      "id": "scene1-atka-page",
+      "type": "character-explainer",
+      "emotion": "serious",
+      "pose": "thinking",
+      "cameraPreset": "three-quarter",
+      "accentBg": "#7A6E63",
+      "propType": "3d-laptop",
+      "sfxCue": "loader-ticks",
+      "speaker": {
+        "name": "Rohan",
+        "shirtColor": "#141312",
+        "shirtHighlight": "#2A2623",
+        "earring": true
+      },
+      "headline": {
+        "en": "ROHAN · Stuck page",
+        "hi": "ROHAN · Atka hua page",
+        "bn": "রোহান · আটকে থাকা পেজ"
+      },
+      "narration": {
+        "en": "Man, I just wanted to check a jacket. Why isn't this loading?",
+        "hi": "अरे यार, जैकेट देखनी थी… ये लोड क्यों नहीं हो रहा?",
+        "bn": "আরে ইয়ার, জ্যাকেট দেখতে চেয়েছিলাম… এটা লোড হচ্ছে না কেন?"
+      },
+      "captionText": {
+        "en": "Man, I wanted to check a jacket… why isn't this loading?",
+        "hi": "Arre yaar, jacket dekhni thi… ye load kyun nahi ho raha?",
+        "bn": "আরে ইয়ার, জ্যাকেট দেখতে চেয়েছিলাম… এটা লোড হচ্ছে না কেন?"
+      },
+      "durationPadSec": { "leadIn": 0.15, "tailOut": 0.2 }
+    },
+    {
+      "id": "scene2-aman-chai",
+      "type": "character-explainer",
+      "emotion": "happy",
+      "pose": "presenting",
+      "cameraPreset": "orbit-reveal",
+      "accentBg": "#947D66",
+      "propType": "3d-chai-cup",
+      "sfxCue": "cup-clink",
+      "speaker": {
+        "name": "Aman",
+        "shirtColor": "#3C5248",
+        "shirtHighlight": "#567063",
+        "hairColor": "#211914",
+        "earring": false
+      },
+      "headline": {
+        "en": "AMAN · First sip",
+        "hi": "AMAN · Pehli chuski",
+        "bn": "অমন · প্রথম চুমুক"
+      },
+      "narration": {
+        "en": "Here, have some chai. It'll open by then.",
+        "hi": "ले, चाय पी। तब तक खुल जाएगी।",
+        "bn": "নে, চা খা। ততক্ষণে খুলে যাবে।"
+      },
+      "captionText": {
+        "en": "Here, have some chai. It'll open by then.",
+        "hi": "Le, chai pi. Tab tak khul jayegi.",
+        "bn": "নে, চা খা। ততক্ষণে খুলে যাবে।"
+      },
+      "durationPadSec": { "leadIn": 0.15, "tailOut": 0.15 },
+      "voiceOverride": {
+        "en": "en-US-AndrewNeural",
+        "bn": "bn-BD-PradeepNeural"
+      },
+      "voicePitchOverride": {
+        "hi": "-16Hz"
+      }
+    },
+    {
+      "id": "scene2-rohan-garam",
+      "type": "character-explainer",
+      "emotion": "surprised",
+      "pose": "wave",
+      "cameraPreset": "close-up",
+      "accentBg": "#A67856",
+      "propType": "3d-chai-cup",
+      "sfxCue": "pop",
+      "speaker": {
+        "name": "Rohan",
+        "shirtColor": "#141312",
+        "shirtHighlight": "#2A2623",
+        "earring": true
+      },
+      "headline": {
+        "en": "ROHAN · Too hot!",
+        "hi": "ROHAN · Garam hai!",
+        "bn": "রোহান · খুব গরম!"
+      },
+      "narration": {
+        "en": "Ow! It's boiling hot!",
+        "hi": "आह! गरम है!",
+        "bn": "আহ! খুব গরম!"
+      },
+      "captionText": {
+        "en": "Ow! It's boiling hot!",
+        "hi": "Ah! Garam hai!",
+        "bn": "আহ! খুব গরম!"
+      },
+      "durationPadSec": { "leadIn": 0.1, "tailOut": 0.15 }
+    },
+    {
+      "id": "scene3-rohan-chai-thandi",
+      "type": "split-prop-showcase",
+      "emotion": "serious",
+      "pose": "presenting",
+      "cameraPreset": "dramatic-low",
+      "accentBg": "#75737A",
+      "propType": "3d-laptop",
+      "sfxCue": "record-scratch",
+      "speaker": {
+        "name": "Rohan",
+        "shirtColor": "#141312",
+        "shirtHighlight": "#2A2623",
+        "earring": true
+      },
+      "headline": {
+        "en": "0:30 → 1:00 → 2:05",
+        "hi": "0:30 → 1:00 → 2:05",
+        "bn": "0:30 → 1:00 → 2:05"
+      },
+      "narration": {
+        "en": "The chai is perfect now, but the website still hasn't opened!",
+        "hi": "चाय एकदम परफेक्ट… पर वेबसाइट अब भी नहीं खुली!",
+        "bn": "চা একদম পারফেক্ট… কিন্তু ওয়েবসাইট এখনও খোলেনি!"
+      },
+      "captionText": {
+        "en": "Chai is perfect now… still not loaded!",
+        "hi": "Chai ekdum perfect… par website ab bhi nahi khuli!",
+        "bn": "চা একদম পারফেক্ট… কিন্তু ওয়েবসাইট এখনও খোলেনি!"
+      },
+      "durationPadSec": { "leadIn": 0.18, "tailOut": 0.15 }
+    },
+    {
+      "id": "scene3-aman-customer",
+      "type": "character-explainer",
+      "emotion": "curious",
+      "pose": "pointing",
+      "cameraPreset": "three-quarter",
+      "accentBg": "#7F746C",
+      "propType": "3d-loader",
+      "sfxCue": "laptop-thud",
+      "speaker": {
+        "name": "Aman",
+        "shirtColor": "#3C5248",
+        "shirtHighlight": "#567063",
+        "hairColor": "#211914",
+        "earring": false
+      },
+      "headline": {
+        "en": "AMAN · Reality check",
+        "hi": "AMAN · Chai thandi, page wahi",
+        "bn": "অমন · কাস্টমার দাঁড়াবে না"
+      },
+      "narration": {
+        "en": "Bro, no customer is ever going to wait this long.",
+        "hi": "भाई, इतना तो कस्टमर कभी नहीं रुकता।",
+        "bn": "ভাই, এতক্ষণ তো কোনো কাস্টমারই অপেক্ষা করবে না।"
+      },
+      "captionText": {
+        "en": "Bro, no customer waits this long.",
+        "hi": "Bhai, itna toh customer kabhi nahi rukta.",
+        "bn": "ভাই, এতক্ষণ তো কোনো কাস্টমারই অপেক্ষা করবে না।"
+      },
+      "durationPadSec": { "leadIn": 0.15, "tailOut": 0.15 },
+      "voiceOverride": {
+        "en": "en-US-AndrewNeural",
+        "bn": "bn-BD-PradeepNeural"
+      },
+      "voicePitchOverride": {
+        "hi": "-16Hz"
+      }
+    },
+    {
+      "id": "scene4-punchline",
+      "type": "split-prop-showcase",
+      "emotion": "happy",
+      "pose": "pointing",
+      "cameraPreset": "orbit-reveal",
+      "accentBg": "#7E9484",
+      "propType": "3d-fast-site",
+      "sfxCue": "fast-whoosh",
+      "speaker": {
+        "name": "Web Designer",
+        "shirtColor": "#B86035",
+        "shirtHighlight": "#D97E3E",
+        "earring": false
+      },
+      "headline": {
+        "en": "Fast. Clear. Converting.",
+        "hi": "Fast. Clear. Converting.",
+        "bn": "Fast. Clear. Converting."
+      },
+      "narration": {
+        "en": "Everyone waits for chai to cool down. So why would a customer wait even five seconds for your website?",
+        "hi": "चाय ठंडी होने का वेट सब कर लेते हैं। पर आपकी वेबसाइट के लिए कस्टमर पाँच सेकंड भी क्यों रुकेगा?",
+        "bn": "চা ঠান্ডা হওয়ার অপেক্ষা সবাই করে। কিন্তু আপনার ওয়েবসাইটের জন্য কাস্টমার পাঁচ সেকেন্ডও কেন অপেক্ষা করবে?"
+      },
+      "captionText": {
+        "en": "Everyone waits for chai… not 5 sec for a slow site!",
+        "hi": "Chai thandi hone ka wait sab kar lete hain. Website ke liye 5 sec bhi kyun?",
+        "bn": "চা ঠান্ডা হওয়ার অপেক্ষা সবাই করে। কিন্তু ওয়েবসাইটের জন্য ৫ সেকেন্ডও কেন?"
+      },
+      "durationPadSec": { "leadIn": 0.18, "tailOut": 0.2 },
+      "voicePitchOverride": {
+        "hi": "+6Hz"
+      }
+    },
+    {
+      "id": "endframe-cta",
+      "type": "character-outro",
+      "emotion": "happy",
+      "pose": "wave",
+      "cameraPreset": "pull-back",
+      "accentBg": "#9E8068",
+      "propType": "3d-spark",
+      "sfxCue": "chime",
+      "speaker": {
+        "name": "Web Designer",
+        "shirtColor": "#B86035",
+        "shirtHighlight": "#D97E3E",
+        "earring": false
+      },
+      "headline": {
+        "en": "DM to get started",
+        "hi": "DM to get started",
+        "bn": "শুরু করতে DM করুন"
+      },
+      "narration": {
+        "en": "Fast. Clear. Converting. DM to get started.",
+        "hi": "फास्ट। क्लियर। कन्वर्टिंग। डीएम करके शुरू करें।",
+        "bn": "ফাস্ট। ক্লিয়ার। কনভার্টিং। শুরু করতে ডিএম করুন।"
+      },
+      "captionText": {
+        "en": "Fast. Clear. Converting. DM to get started.",
+        "hi": "Fast. Clear. Converting. DM to get started.",
+        "bn": "Fast. Clear. Converting. DM করুন।"
+      },
+      "durationPadSec": { "leadIn": 0.15, "tailOut": 0.45 },
+      "voicePitchOverride": {
+        "hi": "+6Hz"
+      }
+    }
+  ]
+}
