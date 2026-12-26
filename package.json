@@ -16,7 +16,9 @@
     "audio:2d:ctrlz-ep01": ".venv/bin/python scripts/2d-chibi-anime/generate_ctrlz_audio.py",
     "render:2d:ctrlz-ep01": "remotion render src/index.ts CtrlZEp01 out/ctrlz-ep01-9x16.mp4 --codec=h264 --crf=18",
     "audio:2d:ctrlz-ep02": ".venv/bin/python scripts/2d-chibi-anime/generate_ctrlz_ep02_audio.py",
-    "render:2d:ctrlz-ep02": "remotion render src/index.ts CtrlZEp02 out/ctrlz-ep02-9x16.mp4 --codec=h264 --crf=18"
+    "render:2d:ctrlz-ep02": "remotion render src/index.ts CtrlZEp02 out/ctrlz-ep02-9x16.mp4 --codec=h264 --crf=18",
+    "audio:2d:ctrlz-ep03": ".venv/bin/python scripts/2d-chibi-anime/generate_ctrlz_ep03_audio.py",
+    "render:2d:ctrlz-ep03": "remotion render src/index.ts CtrlZEp03 out/ctrlz-ep03-9x16.mp4 --codec=h264 --crf=18"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.5",

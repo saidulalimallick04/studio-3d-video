@@ -1,0 +1,152 @@
+{
+  "projectId": "ctrlz-ep03",
+  "series": "CTRL+Z",
+  "episode": 3,
+  "title": "CTRL+Z ABUSE",
+  "nextEpisodeTease": "EP 04: THE RULE →",
+  "aspect": "9:16",
+  "fps": 30,
+  "palette": {
+    "bgTop": "#96B389",
+    "bgMid": "#87A47B",
+    "bgEdge": "#6D8C65",
+    "accent": "#C7F23B"
+  },
+  "cast": {
+    "sami": {
+      "name": "Sami",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "+8%",
+      "pitch": "+0Hz",
+      "badgeColor": "#6D9161"
+    },
+    "tara": {
+      "name": "Tara",
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "+6%",
+      "pitch": "+4Hz",
+      "badgeColor": "#C96A52"
+    },
+    "landlord": {
+      "name": "Landlord",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "+2%",
+      "pitch": "-22Hz",
+      "badgeColor": "#7B6655"
+    }
+  },
+  "beats": [
+    {
+      "id": "b1-maggi-burn",
+      "scene": "cold-open",
+      "speaker": "sami",
+      "ttsText": "अरे यार फिर से मैगी जल गई, कोई नहीं, कंट्रोल ज़ी!",
+      "captionText": "Arre yaar phir se Maggi jal gayi — koi nahi, CTRL+Z!",
+      "leadInMs": 280,
+      "tailOutMs": 140
+    },
+    {
+      "id": "b2-rewind-maggi",
+      "scene": "rewind-1",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2200,
+      "tailOutMs": 0
+    },
+    {
+      "id": "b3-landlord",
+      "scene": "cold-open-2",
+      "speaker": "landlord",
+      "ttsText": "समी! किराया कब दोगे?",
+      "captionText": "Sami! Kiraya kab doge?",
+      "leadInMs": 220,
+      "tailOutMs": 180
+    },
+    {
+      "id": "b4-title-sting",
+      "scene": "title-sting",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2400,
+      "tailOutMs": 0
+    },
+    {
+      "id": "b5-bad-joke",
+      "scene": "rooftop-fail",
+      "speaker": "sami",
+      "ttsText": "तारा सुन, वो कौन सी चाय है जो उड़ती है? हवाई चाय!",
+      "captionText": "Tara sun, woh kaunsi chai hai jo udti hai? Hawaii chai!",
+      "leadInMs": 280,
+      "tailOutMs": 220
+    },
+    {
+      "id": "b6-tara-deadpan",
+      "scene": "rooftop-fail",
+      "speaker": "tara",
+      "ttsText": "ब्रो… इससे तो बारिश बेहतर है।",
+      "captionText": "Bro… isse toh baarish behtar hai.",
+      "leadInMs": 160,
+      "tailOutMs": 220
+    },
+    {
+      "id": "b7-rewind-joke",
+      "scene": "rewind-2",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 3300,
+      "tailOutMs": 0
+    },
+    {
+      "id": "b8-good-joke",
+      "scene": "rooftop-win",
+      "speaker": "sami",
+      "ttsText": "तारा, तुझे पता है तेरा और मेरी नींद का क्या कॉमन है? दोनों टाइम पे नहीं आते!",
+      "captionText": "Tara, tujhe pata hai tera aur meri neend ka kya common hai? Dono time pe nahi aate!",
+      "leadInMs": 180,
+      "tailOutMs": 140
+    },
+    {
+      "id": "b9-tara-laugh",
+      "scene": "rooftop-win",
+      "speaker": "tara",
+      "ttsText": "हा हा, चल ये वाला सच में अच्छा था!",
+      "captionText": "Haha, chal yeh wala sach mein achha tha!",
+      "leadInMs": 120,
+      "tailOutMs": 320
+    },
+    {
+      "id": "b10-earphone-share",
+      "scene": "cliffhanger",
+      "speaker": "tara",
+      "ttsText": "याद है, हमारा रूफटॉप वाला फेवरेट गाना?",
+      "captionText": "Yaad hai… humara rooftop wala favourite gaana?",
+      "leadInMs": 420,
+      "tailOutMs": 340
+    },
+    {
+      "id": "b11-sami-silence",
+      "scene": "cliffhanger",
+      "speaker": "sami",
+      "ttsText": "एक मिनट… गाना क्यों नहीं याद आ रहा?",
+      "captionText": "Ek minute… gaana kyun nahi yaad aa raha?",
+      "leadInMs": 580,
+      "tailOutMs": 220
+    },
+    {
+      "id": "b12-freeze-hit",
+      "scene": "freeze-outro",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2900,
+      "tailOutMs": 0
+    }
+  ]
+}
