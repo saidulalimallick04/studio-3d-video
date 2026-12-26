@@ -6,9 +6,13 @@
   "scripts": {
     "dev": "remotion studio",
     "typecheck": "tsc --noEmit",
-    "audio:assets": ".venv/bin/python scripts/generate_audio_assets.py",
-    "voices": "tsx scripts/render-video.ts --list-voices",
-    "render": "tsx scripts/render-video.ts"
+    "audio:3d": ".venv/bin/python scripts/3d-cel-comic/generate_audio_assets.py",
+    "audio:2d": ".venv/bin/python scripts/2d-chibi-anime/generate_sami_intro_audio.py",
+    "voices": "tsx scripts/3d-cel-comic/render-video.ts --list-voices",
+    "render:3d": "tsx scripts/3d-cel-comic/render-video.ts",
+    "render:3d:cinema": "tsx scripts/3d-cel-comic/render-cinema.ts",
+    "render:3d:pathvex": "tsx scripts/3d-cel-comic/render-pathvex.ts",
+    "render:2d:sami": "remotion render src/index.ts SamiIntro out/sami-intro-2d-16x9.mp4 --codec=h264 --crf=18"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.5",

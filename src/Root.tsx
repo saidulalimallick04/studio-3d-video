@@ -1,5 +1,5 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Folder } from "remotion";
 import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
 import "@fontsource/inter/900.css";
@@ -9,19 +9,22 @@ import "@fontsource/noto-sans-bengali/700.css";
 import "@fontsource/noto-sans-bengali/800.css";
 import "@fontsource/luckiest-guy/400.css";
 
-import { VideoComposition } from "./VideoComposition";
-import { CinemaComposition } from "./CinemaComposition";
-import { PathvexComposition } from "./PathvexComposition";
-import { SamiIntroComposition } from "./SamiIntroComposition";
-import type { VideoCompositionProps } from "./schema/videoManifest";
-import { VideoManifestSchema } from "./schema/videoManifest";
-import type { CinemaCompositionProps } from "./schema/cinemaManifest";
-import { CinemaManifestSchema } from "./schema/cinemaManifest";
-import type { PathvexCompositionProps } from "./schema/pathvexManifest";
-import { PathvexManifestSchema } from "./schema/pathvexManifest";
-import defaultManifestRaw from "../projects/demo-comic-3d.json";
-import defaultCinemaRaw from "../projects/bakery-promo-reel.json";
-import defaultPathvexRaw from "../projects/pathvex-promo-reel.json";
+// Style 1: 3D Cel-Shaded Comic/Anime (Three.js + React Three Fiber + @remotion/three)
+import { VideoComposition } from "./styles/3d-cel-comic/compositions/VideoComposition";
+import { CinemaComposition } from "./styles/3d-cel-comic/compositions/CinemaComposition";
+import { PathvexComposition } from "./styles/3d-cel-comic/compositions/PathvexComposition";
+import type { VideoCompositionProps } from "./styles/3d-cel-comic/schema/videoManifest";
+import { VideoManifestSchema } from "./styles/3d-cel-comic/schema/videoManifest";
+import type { CinemaCompositionProps } from "./styles/3d-cel-comic/schema/cinemaManifest";
+import { CinemaManifestSchema } from "./styles/3d-cel-comic/schema/cinemaManifest";
+import type { PathvexCompositionProps } from "./styles/3d-cel-comic/schema/pathvexManifest";
+import { PathvexManifestSchema } from "./styles/3d-cel-comic/schema/pathvexManifest";
+import defaultManifestRaw from "../projects/3d-cel-comic/demo-comic-3d.json";
+import defaultCinemaRaw from "../projects/3d-cel-comic/bakery-promo-reel.json";
+import defaultPathvexRaw from "../projects/3d-cel-comic/pathvex-promo-reel.json";
+
+// Style 2: 2D Cozy Chibi Anime (Anime.js v4 + Matter.js + 2-Bone IK + Verlet Physics)
+import { SamiIntroComposition } from "./styles/2d-chibi-anime/compositions/SamiIntroComposition";
 
 const defaultManifest = VideoManifestSchema.parse(defaultManifestRaw);
 const defaultCinema = CinemaManifestSchema.parse(defaultCinemaRaw);
@@ -102,80 +105,85 @@ const defaultPathvexProps: PathvexCompositionProps = {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="Comic3DVideo"
-        component={VideoComposition}
-        durationInFrames={defaultProps.timeline.totalFrames}
-        fps={defaultManifest.fps}
-        width={1920}
-        height={1080}
-        defaultProps={defaultProps}
-        calculateMetadata={({ props }) => {
-          const p = props as VideoCompositionProps;
-          const isVertical = p.aspect === "9:16";
-          const isDraft = p.manifest.quality === "draft";
-          const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
-          const height = isVertical ? (isDraft ? 1280 : 1920) : isDraft ? 720 : 1080;
-          return {
-            durationInFrames: Math.max(30, p.timeline.totalFrames),
-            fps: p.manifest.fps,
-            width,
-            height,
-          };
-        }}
-      />
-      <Composition
-        id="CinemaReel"
-        component={CinemaComposition}
-        durationInFrames={defaultCinemaProps.timeline.totalFrames}
-        fps={defaultCinema.fps}
-        width={1080}
-        height={1920}
-        defaultProps={defaultCinemaProps}
-        calculateMetadata={({ props }) => {
-          const p = props as CinemaCompositionProps;
-          const isVertical = p.manifest.aspect === "9:16";
-          const isDraft = p.manifest.quality === "draft";
-          const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
-          const height = isVertical ? (isDraft ? 1280 : 1920) : isDraft ? 720 : 1080;
-          return {
-            durationInFrames: Math.max(30, p.timeline.totalFrames),
-            fps: p.manifest.fps,
-            width,
-            height,
-          };
-        }}
-      />
-      <Composition
-        id="PathvexReel"
-        component={PathvexComposition}
-        durationInFrames={defaultPathvexProps.timeline.totalFrames}
-        fps={defaultPathvex.fps}
-        width={1080}
-        height={1920}
-        defaultProps={defaultPathvexProps}
-        calculateMetadata={({ props }) => {
-          const p = props as PathvexCompositionProps;
-          const isVertical = p.manifest.aspect === "9:16";
-          const isDraft = p.manifest.quality === "draft";
-          const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
-          const height = isVertical ? (isDraft ? 1280 : 1920) : isDraft ? 720 : 1080;
-          return {
-            durationInFrames: Math.max(30, p.timeline.totalFrames),
-            fps: p.manifest.fps,
-            width,
-            height,
-          };
-        }}
-      />
-      <Composition
-        id="SamiIntro"
-        component={SamiIntroComposition}
-        durationInFrames={270}
-        fps={30}
-        width={1920}
-        height={1080}
-      />
+      <Folder name="3D-Cel-Comic">
+        <Composition
+          id="Comic3DVideo"
+          component={VideoComposition}
+          durationInFrames={defaultProps.timeline.totalFrames}
+          fps={defaultManifest.fps}
+          width={1920}
+          height={1080}
+          defaultProps={defaultProps}
+          calculateMetadata={({ props }) => {
+            const p = props as VideoCompositionProps;
+            const isVertical = p.aspect === "9:16";
+            const isDraft = p.manifest.quality === "draft";
+            const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
+            const height = isVertical ? (isDraft ? 1280 : 1920) : isDraft ? 720 : 1080;
+            return {
+              durationInFrames: Math.max(30, p.timeline.totalFrames),
+              fps: p.manifest.fps,
+              width,
+              height,
+            };
+          }}
+        />
+        <Composition
+          id="CinemaReel"
+          component={CinemaComposition}
+          durationInFrames={defaultCinemaProps.timeline.totalFrames}
+          fps={defaultCinema.fps}
+          width={1080}
+          height={1920}
+          defaultProps={defaultCinemaProps}
+          calculateMetadata={({ props }) => {
+            const p = props as CinemaCompositionProps;
+            const isVertical = p.manifest.aspect === "9:16";
+            const isDraft = p.manifest.quality === "draft";
+            const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
+            const height = isVertical ? (isDraft ? 1280 : 1920) : isDraft ? 720 : 1080;
+            return {
+              durationInFrames: Math.max(30, p.timeline.totalFrames),
+              fps: p.manifest.fps,
+              width,
+              height,
+            };
+          }}
+        />
+        <Composition
+          id="PathvexReel"
+          component={PathvexComposition}
+          durationInFrames={defaultPathvexProps.timeline.totalFrames}
+          fps={defaultPathvex.fps}
+          width={1080}
+          height={1920}
+          defaultProps={defaultPathvexProps}
+          calculateMetadata={({ props }) => {
+            const p = props as PathvexCompositionProps;
+            const isVertical = p.manifest.aspect === "9:16";
+            const isDraft = p.manifest.quality === "draft";
+            const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
+            const height = isVertical ? (isDraft ? 1280 : 1920) : isDraft ? 720 : 1080;
+            return {
+              durationInFrames: Math.max(30, p.timeline.totalFrames),
+              fps: p.manifest.fps,
+              width,
+              height,
+            };
+          }}
+        />
+      </Folder>
+
+      <Folder name="2D-Chibi-Anime">
+        <Composition
+          id="SamiIntro"
+          component={SamiIntroComposition}
+          durationInFrames={270}
+          fps={30}
+          width={1920}
+          height={1080}
+        />
+      </Folder>
     </>
   );
 };
