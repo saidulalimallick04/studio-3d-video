@@ -25,6 +25,7 @@ import defaultPathvexRaw from "../projects/3d-cel-comic/pathvex-promo-reel.json"
 
 // Style 2: 2D Cozy Chibi Anime (Anime.js v4 + Matter.js + 2-Bone IK + Verlet Physics)
 import { SamiIntroComposition } from "./styles/2d-chibi-anime/compositions/SamiIntroComposition";
+import { CTRLZ_EP01_FRAMES, CtrlZEp01Composition } from "./styles/2d-chibi-anime/compositions/CtrlZEp01Composition";
 
 const defaultManifest = VideoManifestSchema.parse(defaultManifestRaw);
 const defaultCinema = CinemaManifestSchema.parse(defaultCinemaRaw);
@@ -182,6 +183,14 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1920}
           height={1080}
+        />
+        <Composition
+          id="CtrlZEp01"
+          component={CtrlZEp01Composition}
+          durationInFrames={CTRLZ_EP01_FRAMES}
+          fps={30}
+          width={1080}
+          height={1920}
         />
       </Folder>
     </>

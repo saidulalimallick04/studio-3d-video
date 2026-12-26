@@ -1,0 +1,158 @@
+{
+  "projectId": "ctrlz-ep01",
+  "series": "CTRL+Z",
+  "episode": 1,
+  "title": "THE FIRST SNAP",
+  "nextEpisodeTease": "EP 02: FREE TRIAL →",
+  "aspect": "9:16",
+  "fps": 30,
+  "palette": {
+    "bgTop": "#8FB28C",
+    "bgMid": "#7FA37C",
+    "bgEdge": "#6B8D68",
+    "accent": "#C7F23B"
+  },
+  "cast": {
+    "sami": {
+      "name": "Sami",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "+8%",
+      "pitch": "+0Hz",
+      "badgeColor": "#6D9161"
+    },
+    "tara": {
+      "name": "Tara",
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "+6%",
+      "pitch": "+4Hz",
+      "badgeColor": "#C96A52"
+    },
+    "kabir": {
+      "name": "Kabir",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "+14%",
+      "pitch": "-14Hz",
+      "badgeColor": "#D4A24C"
+    },
+    "mom": {
+      "name": "Mom",
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "-2%",
+      "pitch": "-10Hz",
+      "badgeColor": "#8C6D91"
+    }
+  },
+  "beats": [
+    {
+      "id": "b1-mom-call",
+      "scene": "cold-open",
+      "speaker": "mom",
+      "ttsText": "समी बेटा, इंटरव्यू कैसा गया? खाना खाया?",
+      "captionText": "Sami beta, interview kaisa gaya? Khana khaya?",
+      "leadInMs": 450,
+      "tailOutMs": 220
+    },
+    {
+      "id": "b2-sami-lie",
+      "scene": "cold-open",
+      "speaker": "sami",
+      "ttsText": "अरे हाँ माँ, एकदम झकास, बस अभी चाय पीके कॉल करता हूँ!",
+      "captionText": "Arre haan Maa, ekdum jhakaas, bas abhi chai peeke call karta hoon!",
+      "leadInMs": 120,
+      "tailOutMs": 320
+    },
+    {
+      "id": "b3-title-sting",
+      "scene": "title-sting",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2500,
+      "tailOutMs": 0
+    },
+    {
+      "id": "b4-tara-enter",
+      "scene": "setup",
+      "speaker": "tara",
+      "ttsText": "ओए हीरो, फिर से रिजेक्शन मेल आया क्या? चल छोड़, मेरा नया स्केच देख, पूरे दो हफ्ते लगे हैं!",
+      "captionText": "Oye hero, phir se rejection mail aaya kya? Chal chhod, mera naya sketch dekh, poore do hafte lage hain!",
+      "leadInMs": 300,
+      "tailOutMs": 180
+    },
+    {
+      "id": "b5-kabir-bump",
+      "scene": "spill",
+      "speaker": "kabir",
+      "ttsText": "भाई भाई, मैगी जल गई और लैंडलॉर्ड गेट पे—",
+      "captionText": "Bhai bhai, Maggi jal gayi aur landlord gate pe—",
+      "leadInMs": 120,
+      "tailOutMs": 720
+    },
+    {
+      "id": "b6-tara-gasp",
+      "scene": "spill",
+      "speaker": "tara",
+      "ttsText": "समी! ये मेरी फाइनल ड्राइंग थी!",
+      "captionText": "Sami!! Yeh meri final drawing thi!",
+      "leadInMs": 140,
+      "tailOutMs": 420
+    },
+    {
+      "id": "b7-rewind-fx",
+      "scene": "rewind",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 3700,
+      "tailOutMs": 0
+    },
+    {
+      "id": "b8-kabir-repeat",
+      "scene": "hero-catch",
+      "speaker": "kabir",
+      "ttsText": "भाई भाई, मैगी जल गई और लैंडलॉर्ड गेट पे—",
+      "captionText": "Bhai bhai, Maggi jal gayi aur landlord gate pe—",
+      "leadInMs": 120,
+      "tailOutMs": 450
+    },
+    {
+      "id": "b9-sami-stunned",
+      "scene": "hero-catch",
+      "speaker": "sami",
+      "ttsText": "एक मिनट, मैंने अभी-अभी टाइम पीछे किया?",
+      "captionText": "Ek minute… maine abhi-abhi time peeche kiya?",
+      "leadInMs": 180,
+      "tailOutMs": 260
+    },
+    {
+      "id": "b10-tara-impressed",
+      "scene": "hero-catch",
+      "speaker": "tara",
+      "ttsText": "वाओ, तुझमें अचानक निंजा रिफ्लेक्स कहाँ से आ गए?",
+      "captionText": "Woah, tujhmein achanak ninja reflex kahan se aa gaye?",
+      "leadInMs": 140,
+      "tailOutMs": 380
+    },
+    {
+      "id": "b11-tara-blank",
+      "scene": "cliffhanger",
+      "speaker": "tara",
+      "ttsText": "अरे, मैंने यहाँ किसी और को बनाया था क्या?",
+      "captionText": "Arre… maine yahan kisi aur ko banaya tha kya?",
+      "leadInMs": 680,
+      "tailOutMs": 240
+    },
+    {
+      "id": "b12-freeze-hit",
+      "scene": "freeze-outro",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2900,
+      "tailOutMs": 0
+    }
+  ]
+}
