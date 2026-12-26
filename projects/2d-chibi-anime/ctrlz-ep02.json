@@ -1,0 +1,152 @@
+{
+  "projectId": "ctrlz-ep02",
+  "series": "CTRL+Z",
+  "episode": 2,
+  "title": "FREE TRIAL",
+  "nextEpisodeTease": "EP 03: CTRL+Z ABUSE →",
+  "aspect": "9:16",
+  "fps": 30,
+  "palette": {
+    "bgTop": "#8FB28C",
+    "bgMid": "#7FA37C",
+    "bgEdge": "#6B8D68",
+    "accent": "#C7F23B"
+  },
+  "cast": {
+    "sami": {
+      "name": "Sami",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "+8%",
+      "pitch": "+0Hz",
+      "badgeColor": "#6D9161"
+    },
+    "kabir": {
+      "name": "Kabir",
+      "voice": "hi-IN-MadhurNeural",
+      "rate": "+12%",
+      "pitch": "-14Hz",
+      "badgeColor": "#D4A24C"
+    },
+    "client": {
+      "name": "Client",
+      "voice": "hi-IN-SwaraNeural",
+      "rate": "+10%",
+      "pitch": "-6Hz",
+      "badgeColor": "#5C7BA6"
+    }
+  },
+  "beats": [
+    {
+      "id": "b1-sami-doubt",
+      "scene": "cold-open",
+      "speaker": "sami",
+      "ttsText": "पक्का स्ट्रेस था यार, वह स्केच वाला सब मेरा वहम था—",
+      "captionText": "Pakka stress tha yaar, woh sketch wala sab mera veham tha—",
+      "leadInMs": 320,
+      "tailOutMs": 420
+    },
+    {
+      "id": "b2-kabir-prank",
+      "scene": "cold-open",
+      "speaker": "kabir",
+      "ttsText": "हा हा! पकड़ लिया न चश्मिश जूनियर? टूटी कुर्सी पे कौन बैठता है भाई?",
+      "captionText": "Haha! Pakad liya na Chashmish-Jr? Tooti kursi pe kaun baithta hai bhai?",
+      "leadInMs": 220,
+      "tailOutMs": 260
+    },
+    {
+      "id": "b3-title-sting",
+      "scene": "title-sting",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2500,
+      "tailOutMs": 0
+    },
+    {
+      "id": "b4-sami-test",
+      "scene": "test-rewind",
+      "speaker": "sami",
+      "ttsText": "चल एक बार टेस्ट करके देखते हैं, फ्री ट्रायल ही सही!",
+      "captionText": "Chal ek baar test karke dekhte hain, free trial hi sahi!",
+      "leadInMs": 200,
+      "tailOutMs": 220
+    },
+    {
+      "id": "b5-rewind-chair",
+      "scene": "rewind-1",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2800,
+      "tailOutMs": 0
+    },
+    {
+      "id": "b6-client-fail",
+      "scene": "pitch-fail",
+      "speaker": "client",
+      "ttsText": "हेल्लो समी, इस वेबसाइट का बजट क्या रहेगा? टाइम कम है।",
+      "captionText": "Hello Sami, is website ka budget kya rahega? Time kam hai.",
+      "leadInMs": 360,
+      "tailOutMs": 140
+    },
+    {
+      "id": "b7-sami-fumble",
+      "scene": "pitch-fail",
+      "speaker": "sami",
+      "ttsText": "अरे सर, आप जो दे दो, फ्री में बना दूँ क्या? सॉरी!",
+      "captionText": "Arre sir, aap jo de do, free mein bana doon kya? Sorry!",
+      "leadInMs": 120,
+      "tailOutMs": 320
+    },
+    {
+      "id": "b8-rewind-pitch",
+      "scene": "rewind-2",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2400,
+      "tailOutMs": 0
+    },
+    {
+      "id": "b9-sami-ace",
+      "scene": "pitch-ace",
+      "speaker": "sami",
+      "ttsText": "सिंपल है सर, फिफ्टी थाउज़ेंड और फिफ्टी परसेंट एडवांस आज, कल से काम चालू!",
+      "captionText": "Simple hai sir, fifty thousand aur fifty percent advance aaj — kal se kaam chalu!",
+      "leadInMs": 220,
+      "tailOutMs": 160
+    },
+    {
+      "id": "b10-client-deal",
+      "scene": "pitch-ace",
+      "speaker": "client",
+      "ttsText": "डन समी! कॉन्फिडेंस अच्छा लगा, एडवांस भेज रही हूँ!",
+      "captionText": "Done Sami! Confidence achha laga, advance bhej rahi hoon!",
+      "leadInMs": 120,
+      "tailOutMs": 360
+    },
+    {
+      "id": "b11-kabir-forget",
+      "scene": "cliffhanger",
+      "speaker": "kabir",
+      "ttsText": "भाई, तेरी चाय बनाई है, पर एक बात बता, तू रूम में कब शिफ्ट हुआ?",
+      "captionText": "Bhai, teri chai banayi hai… par ek baat bata, tu room mein kab shift hua?",
+      "leadInMs": 540,
+      "tailOutMs": 260
+    },
+    {
+      "id": "b12-freeze-hit",
+      "scene": "freeze-outro",
+      "speaker": null,
+      "ttsText": "",
+      "captionText": "",
+      "leadInMs": 0,
+      "fixedDurationMs": 2900,
+      "tailOutMs": 0
+    }
+  ]
+}
