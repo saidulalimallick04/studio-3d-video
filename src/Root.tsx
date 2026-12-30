@@ -13,15 +13,19 @@ import "@fontsource/luckiest-guy/400.css";
 import { VideoComposition } from "./styles/3d-cel-comic/compositions/VideoComposition";
 import { CinemaComposition } from "./styles/3d-cel-comic/compositions/CinemaComposition";
 import { PathvexComposition } from "./styles/3d-cel-comic/compositions/PathvexComposition";
+import { HerPovComposition } from "./styles/3d-cel-comic/compositions/HerPovComposition";
 import type { VideoCompositionProps } from "./styles/3d-cel-comic/schema/videoManifest";
 import { VideoManifestSchema } from "./styles/3d-cel-comic/schema/videoManifest";
 import type { CinemaCompositionProps } from "./styles/3d-cel-comic/schema/cinemaManifest";
 import { CinemaManifestSchema } from "./styles/3d-cel-comic/schema/cinemaManifest";
 import type { PathvexCompositionProps } from "./styles/3d-cel-comic/schema/pathvexManifest";
 import { PathvexManifestSchema } from "./styles/3d-cel-comic/schema/pathvexManifest";
+import type { HerPovCompositionProps } from "./styles/3d-cel-comic/schema/herPovManifest";
+import { HerPovManifestSchema } from "./styles/3d-cel-comic/schema/herPovManifest";
 import defaultManifestRaw from "../projects/3d-cel-comic/demo-comic-3d.json";
 import defaultCinemaRaw from "../projects/3d-cel-comic/bakery-promo-reel.json";
 import defaultPathvexRaw from "../projects/3d-cel-comic/pathvex-promo-reel.json";
+import defaultHerPovRaw from "../projects/3d-cel-comic/her-pov-mon-blue-tick.json";
 
 // Style 2: 2D Cozy Chibi Anime (Anime.js v4 + Matter.js + 2-Bone IK + Verlet Physics)
 import { SamiIntroComposition } from "./styles/2d-chibi-anime/compositions/SamiIntroComposition";
@@ -32,6 +36,7 @@ import { CTRLZ_EP03_FRAMES, CtrlZEp03Composition } from "./styles/2d-chibi-anime
 const defaultManifest = VideoManifestSchema.parse(defaultManifestRaw);
 const defaultCinema = CinemaManifestSchema.parse(defaultCinemaRaw);
 const defaultPathvex = PathvexManifestSchema.parse(defaultPathvexRaw);
+const defaultHerPov = HerPovManifestSchema.parse(defaultHerPovRaw);
 
 const defaultProps: VideoCompositionProps = {
   manifest: defaultManifest,
@@ -105,6 +110,27 @@ const defaultPathvexProps: PathvexCompositionProps = {
   },
 };
 
+const defaultHerPovProps: HerPovCompositionProps = {
+  manifest: defaultHerPov,
+  timeline: {
+    projectId: defaultHerPov.projectId,
+    fps: defaultHerPov.fps,
+    totalFrames: 90,
+    totalDurationMs: 3000,
+    beats: defaultHerPov.beats.map((b, idx) => ({
+      id: b.id,
+      startFrame: idx * 30,
+      durationFrames: 30,
+      startMs: idx * 1000,
+      durationMs: 1000,
+      leadInMs: 50,
+      audioDurationMs: 0,
+      words: [],
+      lipSync: [],
+    })),
+  },
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -163,6 +189,28 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={defaultPathvexProps}
           calculateMetadata={({ props }) => {
             const p = props as PathvexCompositionProps;
+            const isVertical = p.manifest.aspect === "9:16";
+            const isDraft = p.manifest.quality === "draft";
+            const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;
+            const height = isVertical ? (isDraft ? 1280 : 1920) : isDraft ? 720 : 1080;
+            return {
+              durationInFrames: Math.max(30, p.timeline.totalFrames),
+              fps: p.manifest.fps,
+              width,
+              height,
+            };
+          }}
+        />
+        <Composition
+          id="HerPovReel"
+          component={HerPovComposition}
+          durationInFrames={defaultHerPovProps.timeline.totalFrames}
+          fps={defaultHerPov.fps}
+          width={1080}
+          height={1920}
+          defaultProps={defaultHerPovProps}
+          calculateMetadata={({ props }) => {
+            const p = props as HerPovCompositionProps;
             const isVertical = p.manifest.aspect === "9:16";
             const isDraft = p.manifest.quality === "draft";
             const width = isVertical ? (isDraft ? 720 : 1080) : isDraft ? 1280 : 1920;

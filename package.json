@@ -12,6 +12,8 @@
     "render:3d": "tsx scripts/3d-cel-comic/render-video.ts",
     "render:3d:cinema": "tsx scripts/3d-cel-comic/render-cinema.ts",
     "render:3d:pathvex": "tsx scripts/3d-cel-comic/render-pathvex.ts",
+    "audio:3d:herpov": ".venv/bin/python scripts/3d-cel-comic/generate_herpov_audio.py",
+    "render:3d:herpov-mon": "tsx scripts/3d-cel-comic/render-herpov.ts --manifest projects/3d-cel-comic/her-pov-mon-blue-tick.json",
     "render:2d:sami": "remotion render src/index.ts SamiIntro out/sami-intro-2d-16x9.mp4 --codec=h264 --crf=18",
     "audio:2d:ctrlz-ep01": ".venv/bin/python scripts/2d-chibi-anime/generate_ctrlz_audio.py",
     "render:2d:ctrlz-ep01": "remotion render src/index.ts CtrlZEp01 out/ctrlz-ep01-9x16.mp4 --codec=h264 --crf=18",
