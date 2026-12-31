@@ -5,6 +5,7 @@ import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { HerPovCompositionProps, HerPovSfx } from "../schema/herPovManifest";
 import { BalconyMorning3D } from "../environments/BalconyMorning3D";
+import { VanityMirror3D } from "../environments/VanityMirror3D";
 import { CafeCharacter3D } from "../characters/CafeCharacter3D";
 import { blendHerPovCamera, getHerPovCameraPose, type HerPovCameraPose } from "../cameras/HerPovCameraRig";
 import { clamp01, easeOutBack, lerp } from "../../../shared/easing";
@@ -29,14 +30,15 @@ const SFX_MAP: Record<Exclude<HerPovSfx, "none">, { file: string; vol: number; s
   "phone-flip-tap": { file: "audio/her-pov/sfx-phone-flip-tap.wav", vol: 0.72, sec: 0.48 },
   "morning-chime": { file: "audio/her-pov/sfx-morning-chime.wav", vol: 0.36, sec: 1.6 },
   "warm-outro": { file: "audio/her-pov/sfx-warm-outro.wav", vol: 0.52, sec: 3.2 },
+  "reel-scroll": { file: "audio/her-pov/sfx-reel-scroll.wav", vol: 0.48, sec: 0.9 },
+  "haze-whisper": { file: "audio/her-pov/sfx-haze-whisper.wav", vol: 0.42, sec: 1.6 },
+  "phone-lock": { file: "audio/her-pov/sfx-phone-lock.wav", vol: 0.78, sec: 0.32 },
+  "mirror-wipe": { file: "audio/her-pov/sfx-mirror-wipe.wav", vol: 0.62, sec: 1.5 },
 };
 
 /**
- * Continuous cel-shaded 3D Reel composition for Her POV — Day 1 ("The Blue Tick").
- * - Single persistent ThreeCanvas (zero fade-to-black, zero slide-deck chrome!)
- * - Soft morning acoustic BGM ducked cleanly under chaotic notifications and speech
- * - Dynamic 180-degree phone flip during `the-flip` beat
- * - Reels-safe Romanized Hinglish captions during spoken lines only
+ * Continuous cel-shaded 3D Reel composition for the Her POV 7-day weekly series.
+ * Supports Day 1 (`balcony-morning`) and Day 2 (`vanity-mirror`) seamlessly on a single ThreeCanvas.
  */
 export const HerPovComposition: React.FC<HerPovCompositionProps> = ({ manifest, timeline }) => {
   const frame = useCurrentFrame();
@@ -73,14 +75,26 @@ export const HerPovComposition: React.FC<HerPovCompositionProps> = ({ manifest, 
   // Interpolated lighting mood (cool-amber tension -> golden sunrise peace)
   const lightMood = lerp(prevCfg.lightMood, cfg.lightMood, clamp01(localFrame / Math.max(1, fps * 0.8)));
 
-  // Animated 180-degree phone flip timed cleanly inside `the-flip` beat
+  // Animated 180-degree phone flip timed cleanly inside Day 1 `the-flip` beat
   const phoneFlip =
     cfg.id === "the-flip"
       ? clamp01((beatProgress - 0.16) / 0.42)
       : cfg.phoneFlip;
 
-  // Gentle sky/bg color harmony matching BalconyMorning3D
-  const bgColor = new THREE.Color("#C9BFA9").lerp(new THREE.Color("#F6DFBE"), lightMood);
+  // Day 2 ("Borrowed Mirror") dynamic scene state
+  const isVanity = (manifest.sceneMode ?? "balcony-morning") === "vanity-mirror";
+  const isMirrorPov = isVanity && cfg.camera === "vanity-mirror-pov";
+  const reelScroll = lerp(prevCfg.reelScroll ?? 0, cfg.reelScroll ?? 0, clamp01(beatProgress * 1.15));
+  const mirrorHaze = lerp(prevCfg.mirrorHaze ?? 0, cfg.mirrorHaze ?? 0, clamp01(localFrame / Math.max(1, fps * 0.85)));
+  const wipeProgress =
+    cfg.id === "wipe-mirror"
+      ? clamp01((beatProgress - 0.12) / 0.72)
+      : (cfg.wipeProgress ?? 0);
+
+  // Gentle sky/bg color harmony matching active room
+  const bgColor = isVanity
+    ? new THREE.Color("#D8CEC4").lerp(new THREE.Color("#F5E7D2"), lightMood)
+    : new THREE.Color("#C9BFA9").lerp(new THREE.Color("#F6DFBE"), lightMood);
   const bgHex = `#${bgColor.getHexString()}`;
 
   // Active lip-sync amplitude for Meera
@@ -159,33 +173,89 @@ export const HerPovComposition: React.FC<HerPovCompositionProps> = ({ manifest, 
           color="#FFDCC0"
         />
 
-        <BalconyMorning3D
-          timeSec={globalTimeSec}
-          beatProgress={beatProgress}
-          lightMood={lightMood}
-          phoneBuzz={cfg.phoneBuzz}
-          notifCount={cfg.notifCount}
-          phoneFlip={phoneFlip}
-          coffeeSteam={cfg.coffeeSteam}
-        />
+        {isVanity ? (
+          <>
+            <VanityMirror3D
+              timeSec={globalTimeSec}
+              beatProgress={beatProgress}
+              lightMood={lightMood}
+              mirrorHaze={mirrorHaze}
+              stickerCount={cfg.stickerCount ?? 0}
+              reelScroll={reelScroll}
+              phoneLocked={cfg.phoneLocked ?? false}
+              wipeProgress={wipeProgress}
+              isMirrorPov={isMirrorPov}
+            />
 
-        {/* Meera — seated facing +Z (sunrise balcony & table props face her at -Z) */}
-        <CafeCharacter3D
-          position={[0.0, 0.0, -1.02]}
-          rotationY={0.0}
-          hairStyle="bob"
-          skinBase="#EAA46F"
-          skinShadow="#C87D4E"
-          hairColor="#1E1716"
-          shirtColor="#C97A6B"
-          shirtHighlight="#E39A8A"
-          mood={meeraState.mood}
-          pose={meeraState.pose}
-          timeSec={globalTimeSec}
-          lipSyncAmp={tBeat.speaker === "meera" ? activeAmp : 0}
-          seed={3}
-          showSticker
-        />
+            {/* Real Meera at vanity stool facing +Z (mirror wall + phone face her at -Z) */}
+            <CafeCharacter3D
+              position={[0.0, 0.0, -0.78]}
+              rotationY={0.0}
+              hairStyle="bob"
+              skinBase="#EAA46F"
+              skinShadow="#C87D4E"
+              hairColor="#1E1716"
+              shirtColor="#5E8B7E"
+              shirtHighlight="#7DA89B"
+              mood={meeraState.mood}
+              pose={meeraState.pose}
+              timeSec={globalTimeSec}
+              lipSyncAmp={tBeat.speaker === "meera" ? activeAmp : 0}
+              seed={5}
+              showSticker
+            />
+
+            {/* Live Mirrored Meera reflection inside the framed mirror alcove (hidden when camera IS the mirror POV!) */}
+            {!isMirrorPov && (
+              <CafeCharacter3D
+                position={[0.0, 0.0, 1.62]}
+                rotationY={Math.PI}
+                hairStyle="bob"
+                skinBase="#EAA46F"
+                skinShadow="#DA9462"
+                hairColor="#1E1716"
+                shirtColor="#6F9E90"
+                shirtHighlight="#8DB9AC"
+                mood={meeraState.mood}
+                pose={meeraState.pose}
+                timeSec={globalTimeSec}
+                lipSyncAmp={tBeat.speaker === "meera" ? activeAmp : 0}
+                seed={5}
+                showSticker
+              />
+            )}
+          </>
+        ) : (
+          <>
+            <BalconyMorning3D
+              timeSec={globalTimeSec}
+              beatProgress={beatProgress}
+              lightMood={lightMood}
+              phoneBuzz={cfg.phoneBuzz}
+              notifCount={cfg.notifCount}
+              phoneFlip={phoneFlip}
+              coffeeSteam={cfg.coffeeSteam}
+            />
+
+            {/* Meera — seated facing +Z (sunrise balcony & table props face her at -Z) */}
+            <CafeCharacter3D
+              position={[0.0, 0.0, -1.02]}
+              rotationY={0.0}
+              hairStyle="bob"
+              skinBase="#EAA46F"
+              skinShadow="#C87D4E"
+              hairColor="#1E1716"
+              shirtColor="#C97A6B"
+              shirtHighlight="#E39A8A"
+              mood={meeraState.mood}
+              pose={meeraState.pose}
+              timeSec={globalTimeSec}
+              lipSyncAmp={tBeat.speaker === "meera" ? activeAmp : 0}
+              seed={3}
+              showSticker
+            />
+          </>
+        )}
       </ThreeCanvas>
 
       {/* Subtle warm golden sunrise screen wash bloom on flip/peace */}
@@ -307,8 +377,11 @@ export const HerPovComposition: React.FC<HerPovCompositionProps> = ({ manifest, 
         </AbsoluteFill>
       )}
 
-      {/* --- AUDIO MIX: Acoustic morning BGM + neural Hinglish voice + SFX --- */}
-      <Audio src={staticFile("audio/her-pov/herpov-morning-bgm.wav")} volume={getBgmVol} />
+      {/* --- AUDIO MIX: Episode-specific acoustic BGM + neural Hinglish voice + SFX --- */}
+      <Audio
+        src={staticFile(isVanity ? "audio/her-pov/herpov-vanity-bgm.wav" : "audio/her-pov/herpov-morning-bgm.wav")}
+        volume={getBgmVol}
+      />
 
       {timeline.beats.map((b, idx) => {
         const beatCfg = manifest.beats[idx];
@@ -323,10 +396,14 @@ export const HerPovComposition: React.FC<HerPovCompositionProps> = ({ manifest, 
             {(beatCfg.sfx ?? []).map((sName, sIdx) => {
               if (sName === "none") return null;
               const entry = SFX_MAP[sName];
-              // Offset flip tap precisely to land as the phone finishes rolling face-down!
+              // Offset signature action SFX precisely to visual impact moments
               const sfxOffset =
                 beatCfg.id === "the-flip" && sName === "phone-flip-tap"
                   ? Math.round(b.durationFrames * 0.56)
+                  : beatCfg.id === "wipe-mirror" && sName === "mirror-wipe"
+                  ? Math.round(b.durationFrames * 0.12)
+                  : beatCfg.id === "wipe-mirror" && sName === "morning-chime"
+                  ? Math.round(b.durationFrames * 0.54)
                   : sIdx * 8;
               return (
                 <Sequence

@@ -85,6 +85,63 @@ export function getHerPovCameraPose(
         target: [0.0, 0.92, -0.04],
         fov: isVertical ? 52 : 44,
       };
+    // --- DAY 2: BORROWED MIRROR (Bedroom Vanity & Mirror Alcove) ---
+    case "vanity-top-rpg":
+      // Warm back-right isometric diorama framing Meera, vanity table, candle+phone, trinkets & mirror reflection!
+      return {
+        position: lerp3([1.85 * zv, 2.75, -2.18 * zv], [1.45 * zv, 2.42, -1.92 * zv], ease),
+        target: [0.0, 1.48, 0.25],
+        fov: isVertical ? 50 : 40,
+      };
+    case "vanity-ots-mirror":
+      // Pull right & back so real Meera anchors right third while her full reflection + room shine clearly!
+      return {
+        position: lerp3([1.58, 2.22, -2.08], [1.40, 2.16, -1.92], ease),
+        target: [-0.10, 1.66, 0.52],
+        fov: isVertical ? 54 : 42,
+      };
+    case "vanity-phone-macro":
+      // Macro behind Meera's right shoulder framing entire upright phone bezel + flickering candle jar behind
+      return {
+        position: lerp3([-0.80, 1.48, -0.96], [-0.74, 1.42, -0.82], ease),
+        target: [-0.52, 1.15, -0.04],
+        fov: isVertical ? 46 : 36,
+      };
+    case "vanity-mirror-haze":
+      // Wide back-right angle keeping real Meera clear of center so ALL 4 stickers & foggy glass shine!
+      return {
+        position: lerp3([1.68, 2.20, -2.28], [1.50, 2.12, -2.10], ease),
+        target: [-0.10, 1.72, 0.60],
+        fov: isVertical ? 56 : 42,
+      };
+    case "vanity-mirror-pov":
+      // Inside mirror alcove pulled back enough to fit all 4 comparison stickers & full shoulders-up Meera!
+      return {
+        position: lerp3([0.0, 1.88, 1.98], [0.0, 1.86, 1.82], ease),
+        target: [0.0, 1.72, -0.78],
+        fov: isVertical ? 56 : 42,
+      };
+    case "vanity-wipe-action":
+      // Dynamic OTS framing the radiant diagonal fog wipe clearing the 4 comparison stickers off the mirror!
+      return {
+        position: lerp3([1.64, 2.18, -2.20], [1.42, 2.10, -2.00], ease),
+        target: [-0.08, 1.72, 0.60],
+        fov: isVertical ? 56 : 42,
+      };
+    case "vanity-side-smile":
+      // Balanced sunlit 3/4 side-profile cleanly in front of the mirror wall (zero edge clipping!)
+      return {
+        position: lerp3([-1.58, 2.02, 0.14], [-1.44, 1.98, 0.02], ease),
+        target: [0.02, 1.56, -0.68],
+        fov: isVertical ? 52 : 40,
+      };
+    case "vanity-top-eagle":
+      // Serene overhead pullback revealing Mirrored Meera's smile, locked phone, candle & tidy vanity!
+      return {
+        position: lerp3([0.04, 3.65, -0.82], [0.0, 4.55, -1.18], ease),
+        target: [0.0, 0.96, 0.24],
+        fov: isVertical ? 54 : 44,
+      };
   }
 }
 

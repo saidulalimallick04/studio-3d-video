@@ -10,6 +10,15 @@ export const HerPovCameraShotSchema = z.enum([
   "closeup-meera-front",
   "medium-balcony-side",
   "top-eagle",
+  // Day 2 — Borrowed Mirror (vanity room) shots
+  "vanity-top-rpg",
+  "vanity-ots-mirror",
+  "vanity-phone-macro",
+  "vanity-mirror-haze",
+  "vanity-mirror-pov",
+  "vanity-wipe-action",
+  "vanity-side-smile",
+  "vanity-top-eagle",
 ]);
 export type HerPovCameraShot = z.infer<typeof HerPovCameraShotSchema>;
 
@@ -21,6 +30,11 @@ export const HerPovSfxSchema = z.enum([
   "phone-flip-tap",
   "morning-chime",
   "warm-outro",
+  // Day 2 — Borrowed Mirror SFX
+  "reel-scroll",
+  "haze-whisper",
+  "phone-lock",
+  "mirror-wipe",
 ]);
 export type HerPovSfx = z.infer<typeof HerPovSfxSchema>;
 
@@ -28,13 +42,19 @@ export const HerPovBeatSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   camera: HerPovCameraShotSchema,
   smoothCamera: z.boolean().default(false),
-  /** 0 = tense cool-amber morning, 1 = radiant golden peaceful sunrise */
+  /** 0 = tense cool/muted lighting, 1 = radiant golden peaceful light */
   lightMood: z.number().min(0).max(1).default(0.2),
   phoneBuzz: z.number().min(0).max(1).default(0),
   notifCount: z.number().int().min(0).max(4).default(0),
   /** 0 = face-up showing blue-tick chat, 1 = flipped face-down cleanly on table */
   phoneFlip: z.number().min(0).max(1).default(0),
   coffeeSteam: z.number().min(0).max(1).default(1),
+  /** Day 2 vanity mirror controls */
+  mirrorHaze: z.number().min(0).max(1).default(0),
+  stickerCount: z.number().int().min(0).max(4).default(0),
+  reelScroll: z.number().min(0).max(1).default(0),
+  phoneLocked: z.boolean().default(false),
+  wipeProgress: z.number().min(0).max(1).default(0),
   speaker: z.enum(["meera"]).optional(),
   ttsText: z.string().optional(),
   captionText: z.string().optional(),
@@ -60,6 +80,7 @@ export const HerPovManifestSchema = z.object({
   projectId: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
   dayLabel: z.string().default("MONDAY"),
+  sceneMode: z.enum(["balcony-morning", "vanity-mirror"]).default("balcony-morning"),
   fps: z.number().int().min(12).max(60).default(30),
   aspect: z.enum(["9:16", "16:9"]).default("9:16"),
   quality: z.enum(["draft", "hd"]).default("hd"),
