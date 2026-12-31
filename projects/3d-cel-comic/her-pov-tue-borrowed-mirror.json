@@ -76,14 +76,27 @@
       "phoneLocked": false,
       "wipeProgress": 0,
       "speaker": "meera",
-      "ttsText": "यार, क्या मैं सच में कम हूँ?",
-      "captionText": "Yaar… kya main sach mein kam hoon?",
-      "voice": "hi-IN-SwaraNeural",
-      "rate": "-2%",
-      "pitch": "+0Hz",
-      "leadInSec": 0.22,
-      "tailOutSec": 0.38,
-      "minDurationSec": 3.5,
+      "leadInSec": 0.24,
+      "tailOutSec": 0.45,
+      "minDurationSec": 3.8,
+      "segments": [
+        {
+          "ttsText": "यार…",
+          "captionText": "Yaar…",
+          "emotion": "vulnerable",
+          "breath": "sigh",
+          "rate": "-10%",
+          "pitch": "-3Hz",
+          "pauseAfterSec": 0.42
+        },
+        {
+          "ttsText": "क्या मैं सच में इतनी कम हूँ?",
+          "captionText": "kya main sach mein itni kam hoon?",
+          "emotion": "tired",
+          "rate": "-6%",
+          "pitch": "-2Hz"
+        }
+      ],
       "meera": { "mood": "tired", "pose": "seated-idle" }
     },
     {
@@ -125,14 +138,27 @@
       "phoneLocked": true,
       "wipeProgress": 1,
       "speaker": "meera",
-      "ttsText": "स्क्रीन पे जो दिखता है वो सिर्फ़ एक फ़िल्टर है, मैं ऐसे भी काफ़ी हूँ।",
-      "captionText": "Screen pe jo dikhta hai woh sirf ek filter hai… main aise bhi kaafi hoon.",
-      "voice": "hi-IN-SwaraNeural",
-      "rate": "-4%",
-      "pitch": "+0Hz",
-      "leadInSec": 0.2,
-      "tailOutSec": 0.45,
-      "minDurationSec": 5.2,
+      "leadInSec": 0.22,
+      "tailOutSec": 0.58,
+      "minDurationSec": 5.8,
+      "segments": [
+        {
+          "ttsText": "स्क्रीन पे जो दिखता है ना… वो सिर्फ़ एक फ़िल्टर है।",
+          "captionText": "Screen pe jo dikhta hai na… woh sirf ek filter hai.",
+          "emotion": "intimate",
+          "breath": "exhale",
+          "rate": "-7%",
+          "pitch": "-1Hz",
+          "pauseAfterSec": 0.46
+        },
+        {
+          "ttsText": "मैं… ऐसे भी काफ़ी हूँ।",
+          "captionText": "Main… aise bhi kaafi hoon.",
+          "emotion": "smiling",
+          "rate": "-8%",
+          "pitch": "+2Hz"
+        }
+      ],
       "meera": { "mood": "happy", "pose": "seated-idle" }
     },
     {

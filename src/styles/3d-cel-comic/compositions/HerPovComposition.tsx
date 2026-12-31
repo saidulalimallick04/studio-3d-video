@@ -114,14 +114,32 @@ export const HerPovComposition: React.FC<HerPovCompositionProps> = ({ manifest, 
       s: b.startFrame + Math.round((b.leadInMs / 1000) * fps),
       e: b.startFrame + Math.round(((b.leadInMs + b.audioDurationMs) / 1000) * fps),
     }));
-  const inRange = (f: number, list: Array<{ s: number; e: number }>) =>
-    list.some((r) => f >= r.s - 6 && f <= r.e + 8);
+  // Smooth cinematic BGM ducking ramp (never abrubt volume cuts!)
+  const rangeDuck = (f: number, list: Array<{ s: number; e: number }>, target: number, ramp = 12) => {
+    let minVal = 1.0;
+    for (const r of list) {
+      if (f >= r.s && f <= r.e) {
+        minVal = Math.min(minVal, target);
+      } else if (f >= r.s - ramp && f < r.s) {
+        const t = (f - (r.s - ramp)) / ramp;
+        const c = 0.5 - 0.5 * Math.cos(t * Math.PI);
+        minVal = Math.min(minVal, lerp(1.0, target, c));
+      } else if (f > r.e && f <= r.e + ramp) {
+        const t = (f - r.e) / ramp;
+        const c = 0.5 - 0.5 * Math.cos(t * Math.PI);
+        minVal = Math.min(minVal, lerp(target, 1.0, c));
+      }
+    }
+    return minVal;
+  };
 
   const getBgmVol = (f: number) => {
     const fadeIn = clamp01(f / (fps * 0.55));
-    const fadeOut = clamp01((timeline.totalFrames - f) / (fps * 0.9));
-    const duck = inRange(f, speechRanges) ? 0.11 : inRange(f, chaosRanges) ? 0.08 : 0.24;
-    return duck * fadeIn * fadeOut;
+    const fadeOut = clamp01((timeline.totalFrames - f) / (fps * 0.95));
+    const base = 0.25;
+    const speechFactor = rangeDuck(f, speechRanges, 0.36, 12); // smoothly ducks to ~0.09 under voice
+    const chaosFactor = rangeDuck(f, chaosRanges, 0.52, 14);
+    return base * Math.min(speechFactor, chaosFactor) * fadeIn * fadeOut;
   };
 
   // Word-synced Hinglish captions ONLY during spoken dialogue

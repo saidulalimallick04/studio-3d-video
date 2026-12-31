@@ -38,6 +38,36 @@ export const HerPovSfxSchema = z.enum([
 ]);
 export type HerPovSfx = z.infer<typeof HerPovSfxSchema>;
 
+export const SpeechEmotionSchema = z.enum([
+  "neutral",
+  "warm",
+  "intimate",
+  "vulnerable",
+  "tired",
+  "smiling",
+  "relieved",
+  "confident",
+  "hurried",
+  "whisper",
+  "excited",
+]);
+export type SpeechEmotion = z.infer<typeof SpeechEmotionSchema>;
+
+export const BreathCueSchema = z.enum(["sigh", "inhale", "exhale"]);
+export type BreathCue = z.infer<typeof BreathCueSchema>;
+
+export const HerPovSpeechSegmentSchema = z.object({
+  ttsText: z.string().min(1),
+  captionText: z.string().optional(),
+  emotion: SpeechEmotionSchema.default("warm"),
+  breath: BreathCueSchema.optional(),
+  rate: z.string().optional(),
+  pitch: z.string().optional(),
+  gainDb: z.number().min(-6).max(6).optional(),
+  pauseAfterSec: z.number().min(0).max(1.5).default(0),
+});
+export type HerPovSpeechSegment = z.infer<typeof HerPovSpeechSegmentSchema>;
+
 export const HerPovBeatSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   camera: HerPovCameraShotSchema,
@@ -58,6 +88,10 @@ export const HerPovBeatSchema = z.object({
   speaker: z.enum(["meera"]).optional(),
   ttsText: z.string().optional(),
   captionText: z.string().optional(),
+  emotion: SpeechEmotionSchema.optional(),
+  breath: BreathCueSchema.optional(),
+  /** Multi-clause emotional performance segments (one natural thought/breath each) */
+  segments: z.array(HerPovSpeechSegmentSchema).optional(),
   voice: z.string().default("hi-IN-SwaraNeural"),
   rate: z.string().default("+2%"),
   pitch: z.string().default("+0Hz"),

@@ -57,14 +57,27 @@
       "phoneFlip": 0,
       "coffeeSteam": 0.85,
       "speaker": "meera",
-      "ttsText": "यार, सबको अभी इसी वक्त जवाब चाहिए क्या?",
-      "captionText": "Yaar… sabko abhi isi waqt jawab chahiye kya?",
-      "voice": "hi-IN-SwaraNeural",
-      "rate": "+0%",
-      "pitch": "+0Hz",
-      "leadInSec": 0.2,
-      "tailOutSec": 0.35,
-      "minDurationSec": 3.6,
+      "leadInSec": 0.22,
+      "tailOutSec": 0.42,
+      "minDurationSec": 3.8,
+      "segments": [
+        {
+          "ttsText": "यार…",
+          "captionText": "Yaar…",
+          "emotion": "tired",
+          "breath": "sigh",
+          "rate": "-9%",
+          "pitch": "-3Hz",
+          "pauseAfterSec": 0.36
+        },
+        {
+          "ttsText": "सबको अभी इसी वक्त जवाब चाहिए क्या?",
+          "captionText": "sabko abhi isi waqt jawab chahiye kya?",
+          "emotion": "vulnerable",
+          "rate": "-2%",
+          "pitch": "+0Hz"
+        }
+      ],
       "meera": { "mood": "tired", "pose": "seated-idle" }
     },
     {
@@ -116,14 +129,27 @@
       "phoneFlip": 1,
       "coffeeSteam": 1,
       "speaker": "meera",
-      "ttsText": "हर नोटिफिकेशन का जवाब देना ज़रूरी नहीं, कभी-कभी खुद को भी टाइम देना पड़ता है।",
-      "captionText": "Har notification ka jawab dena zaroori nahi… kabhi-kabhi khud ko bhi time dena padta hai.",
-      "voice": "hi-IN-SwaraNeural",
-      "rate": "-4%",
-      "pitch": "+0Hz",
-      "leadInSec": 0.18,
-      "tailOutSec": 0.45,
-      "minDurationSec": 5.2,
+      "leadInSec": 0.22,
+      "tailOutSec": 0.56,
+      "minDurationSec": 5.6,
+      "segments": [
+        {
+          "ttsText": "हर नोटिफिकेशन का जवाब देना ज़रूरी नहीं होता…",
+          "captionText": "Har notification ka jawab dena zaroori nahi hota…",
+          "emotion": "intimate",
+          "breath": "exhale",
+          "rate": "-6%",
+          "pitch": "-1Hz",
+          "pauseAfterSec": 0.44
+        },
+        {
+          "ttsText": "कभी-कभी ना, खुद को भी टाइम देना पड़ता है।",
+          "captionText": "kabhi-kabhi na, khud ko bhi time dena padta hai.",
+          "emotion": "smiling",
+          "rate": "-7%",
+          "pitch": "+2Hz"
+        }
+      ],
       "meera": { "mood": "happy", "pose": "seated-idle" }
     },
     {
